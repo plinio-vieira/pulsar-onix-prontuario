@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A0D10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PULSAR // Onix LT 2019 — Prontuário de Manutenção</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-obsidian: #0A0D10;
+      --bg-surface: #10151B;
+      --bg-elevated: #151C24;
+      --bg-hover: #1A222C;
+      --hairline: #232B35;
+      --hairline-strong: #323D4B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --pulsar-yellow: #FFCC00;
+      --pulsar-yellow-dim: rgba(255, 204, 0, 0.14);
+      --pulsar-yellow-glow: rgba(255, 204, 0, 0.35);
+      --c8-crimson: #E11D48;
+      --c8-crimson-dim: rgba(225, 29, 72, 0.14);
+      --cat-fuel: #38BDF8;
+      --cat-fuel-dim: rgba(56, 189, 248, 0.12);
+      --cat-detail: #C084FC;
+      --cat-detail-dim: rgba(192, 132, 252, 0.12);
+      --cat-tyres: #34D399;
+      --cat-tyres-dim: rgba(52, 211, 153, 0.12);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 204, 0, 0.055), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(56, 189, 248, 0.035), transparent 60%);
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ===== HEADER PULSAR x C8 CLEAN ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 13, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--hairline-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .brand-rule {
+      position: relative;
+      height: 2px;
+      background: var(--pulsar-yellow);
+      margin: 4px 0;
+      width: 100%;
+    }
+
+    .brand-rule::before,
+    .brand-rule::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      width: 0;
+      height: 0;
+      border-top: 3px solid transparent;
+      border-bottom: 3px solid transparent;
+    }
+
+    .brand-rule::before {
+      left: 0;
+      border-left: 5px solid var(--pulsar-yellow);
+    }
+
+    .brand-rule::after {
+      right: 0;
+      border-right: 5px solid var(--pulsar-yellow);
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--pulsar-yellow);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: rgba(16, 21, 27, 0.7);
+    }
+
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: all 0.25s;
+    }
+    .led.ok { background: var(--cat-tyres); box-shadow: 0 0 8px rgba(52, 211, 153, 0.65); }
+    .led.loading { background: var(--pulsar-yellow); box-shadow: 0 0 8px var(--pulsar-yellow-glow); }
+    .led.err { background: var(--c8-crimson); box-shadow: 0 0 8px rgba(225, 29, 72, 0.7); }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--pulsar-yellow);
+      color: var(--pulsar-yellow);
+      background: var(--pulsar-yellow-dim);
+    }
+
+    /* ===== VEHICLE SUBHEADER ===== */
+    .vehicle-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .vehicle-id {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vehicle-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .vehicle-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      font-family: var(--font-mono);
+    }
+
+    .btn-primary {
+      background: var(--pulsar-yellow);
+      color: #0A0D10;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: #FFD633;
+      box-shadow: 0 0 18px rgba(255, 204, 0, 0.28);
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--hairline-strong);
+      padding: 9px 14px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background: var(--c8-crimson-dim);
+      color: #FB7185;
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      padding: 9px 14px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover { background: var(--c8-crimson); color: #FFF; }
+
+    /* ===== C8 OPEN KPI STRIP (SEM CAIXOTES) ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .kpi-cell {
+      padding: 20px 18px 20px 0;
+      position: relative;
+    }
+
+    .kpi-cell:not(:first-child) {
+      padding-left: 22px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .kpi-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-value.accent { color: var(--pulsar-yellow); }
+    .kpi-value.alert { color: var(--c8-crimson); }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== CONTROLS BAR ===== */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 7px 12px;
+      border-radius: 3px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); border-color: var(--hairline); }
+
+    .tab-btn.active {
+      color: var(--pulsar-yellow);
+      border-color: var(--pulsar-yellow);
+      background: var(--pulsar-yellow-dim);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      color: var(--text-primary);
+      padding: 9px 12px 9px 34px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus { border-color: var(--pulsar-yellow); }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* ===== ENTRIES LIST (C8 HAIRLINE LEDGER) ===== */
+    .ledger {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry-row {
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 18px;
+      padding: 18px 10px;
+      border-bottom: 1px solid var(--hairline);
+      align-items: start;
+      transition: background 0.15s;
+    }
+
+    .entry-row:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .entry-date-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .entry-date {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .entry-odo {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 2px;
+      width: fit-content;
+    }
+
+    .cat-MECHANICAL { color: var(--pulsar-yellow); background: var(--pulsar-yellow-dim); border-left: 2px solid var(--pulsar-yellow); }
+    .cat-FUEL { color: var(--cat-fuel); background: var(--cat-fuel-dim); border-left: 2px solid var(--cat-fuel); }
+    .cat-DETAILING { color: var(--cat-detail); background: var(--cat-detail-dim); border-left: 2px solid var(--cat-detail); }
+    .cat-TYRES { color: var(--cat-tyres); background: var(--cat-tyres-dim); border-left: 2px solid var(--cat-tyres); }
+
+    .entry-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .entry-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .diy-badge {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border: 1px solid var(--hairline-strong);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .due-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .due-ok { color: var(--text-secondary); background: var(--bg-elevated); }
+    .due-soon { color: var(--pulsar-yellow); background: var(--pulsar-yellow-dim); }
+    .due-overdue { color: #FDA4AF; background: var(--c8-crimson-dim); border: 1px solid rgba(225, 29, 72, 0.4); }
+
+    .entry-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .entry-notes {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .entry-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .entry-cost {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+      padding: 5px 9px;
+      border-radius: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .mini-btn:hover { border-color: var(--pulsar-yellow); color: var(--pulsar-yellow); }
+    .mini-btn.receipt { border-color: rgba(255, 204, 0, 0.35); color: var(--pulsar-yellow); }
+    .mini-btn.del:hover { border-color: var(--c8-crimson); color: #FB7185; }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .empty-state h3 {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* ===== MODALS ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 7, 10, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline-strong);
+      border-top: 2px solid var(--pulsar-yellow);
+      border-radius: 6px;
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: rgba(10, 13, 16, 0.5);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      outline: none;
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--pulsar-yellow); }
+
+    .field textarea { min-height: 78px; resize: vertical; }
+
+    .cat-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cat-opt {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-secondary);
+      padding: 10px 6px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .cat-opt.selected {
+      border-color: var(--pulsar-yellow);
+      color: var(--pulsar-yellow);
+      background: var(--pulsar-yellow-dim);
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 3px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s;
+      user-select: none;
+    }
+
+    .chip:hover { border-color: var(--hairline-strong); color: var(--text-primary); }
+
+    .chip.selected {
+      background: var(--pulsar-yellow-dim);
+      border-color: var(--pulsar-yellow);
+      color: var(--pulsar-yellow);
+      font-weight: 600;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .toggle-row input { width: 16px; height: 16px; accent-color: var(--pulsar-yellow); }
+
+    .receipt-box {
+      border: 1px dashed var(--hairline-strong);
+      border-radius: 4px;
+      padding: 14px;
+      background: rgba(10, 13, 16, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-thumb {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--pulsar-yellow);
+      color: var(--text-primary);
+      padding: 11px 18px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      transition: all 0.25s;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.err { border-color: var(--c8-crimson); }
+
+    .hint-box {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(255, 204, 0, 0.06);
+      border-left: 2px solid var(--pulsar-yellow);
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    /* ===== RESPONSIVE (S20 FE / MOBILE) ===== */
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-cell { padding: 14px 12px 14px 0; }
+      .kpi-cell:nth-child(odd) { border-left: none; padding-left: 0; }
+      .kpi-cell:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--hairline); }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+      .kpi-value { font-size: 1.25rem; }
+
+      .entry-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 16px 4px;
+      }
+
+      .entry-date-col {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .entry-right {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding-top: 4px;
+      }
+
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .cat-selector { grid-template-columns: repeat(2, 1fr); }
+      .brand-sub { display: none; }
+      .sync-pill span.sync-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR PULSAR ENGENHARIA -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <!-- Emblema Vetorial Pulsar Engenharia -->
+        <svg class="brand-emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pulsar Engenharia">
+          <line x1="50" y1="4" x2="50" y2="96" stroke="#2D3644" stroke-width="2" />
+          <line x1="4" y1="50" x2="96" y2="50" stroke="#2D3644" stroke-width="2" />
+          <circle cx="50" cy="50" r="36" stroke="#2D3644" stroke-width="2.2" />
+          <circle cx="50" cy="50" r="26" stroke="#2D3644" stroke-width="1.8" stroke-dasharray="5 5" />
+          <!-- Arcos Pulsar Amarelo -->
+          <path d="M 68 18 A 36 36 0 0 1 82 32" stroke="#FFCC00" stroke-width="2.6" stroke-dasharray="6 3" />
+          <path d="M 32 82 A 36 36 0 0 1 18 68" stroke="#FFCC00" stroke-width="2.6" stroke-dasharray="6 3" />
+          <path d="M 62 27 A 26 26 0 0 1 73 38" stroke="#FFCC00" stroke-width="3.2" />
+          <path d="M 38 73 A 26 26 0 0 1 27 62" stroke="#FFCC00" stroke-width="3.2" />
+          <!-- Feixe diagonal -->
+          <line x1="27" y1="73" x2="73" y2="27" stroke="#F8FAFC" stroke-width="3.2" />
+          <circle cx="73" cy="27" r="4.5" fill="#F8FAFC" />
+          <circle cx="27" cy="73" r="4.5" fill="#F8FAFC" />
+          <!-- Nucleo central -->
+          <circle cx="50" cy="50" r="9.5" fill="#FFCC00" />
+          <circle cx="50" cy="50" r="4" fill="#0A0D10" />
+        </svg>
+        <div class="brand-divider"></div>
+        <div class="brand-text">
+          <div class="brand-title">PULSAR</div>
+          <div class="brand-rule"></div>
+          <div class="brand-sub">ENGENHARIA &amp; AUTOMAÇÃO</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="sync-pill" id="syncPill" title="Status da sincronização Supabase">
+          <span class="led" id="syncLed"></span>
+          <span class="sync-label" id="syncText">OFFLINE</span>
+        </div>
+        <button class="icon-btn" id="btnRefresh" title="Sincronizar agora">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button class="icon-btn" id="btnImportCsv" title="Importar MANUTENCAO_ONIX.CSV">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+        <button class="icon-btn" id="btnExportCsv" title="Exportar backup CSV">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="icon-btn" id="btnConfig" title="Configurar conexão Supabase">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- IDENTIFICAÇÃO DO VEÍCULO -->
+    <section class="vehicle-strip">
+      <div class="vehicle-id">
+        <span class="vehicle-name">CHEVROLET ONIX LT 1.0 SPE/4 · 2019</span>
+        <span class="vehicle-meta">PLS-001-04 // PRONTUÁRIO CLOUD</span>
+      </div>
+      <button class="btn-primary" id="btnNewEntry">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo Registro
+      </button>
+    </section>
+
+    <!-- C8 OPEN KPI STRIP -->
+    <section class="kpi-grid">
+      <div class="kpi-cell">
+        <div class="kpi-label">Odômetro Atual</div>
+        <div class="kpi-value tabular" id="kpiOdo">—</div>
+        <div class="kpi-sub" id="kpiOdoSub">Sem registros</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Gasto Mês Atual</div>
+        <div class="kpi-value tabular accent" id="kpiMonthCost">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiMonthSub">0 lançamentos</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Total Filtrado</div>
+        <div class="kpi-value tabular" id="kpiFilteredCost">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiFilteredSub">0 registros visíveis</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Próxima Revisão</div>
+        <div class="kpi-value tabular" id="kpiNextDue">—</div>
+        <div class="kpi-sub" id="kpiNextDueSub">Nenhum vencimento ativo</div>
+      </div>
+    </section>
+
+    <!-- FILTROS E BUSCA -->
+    <section class="controls-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" data-cat="ALL">Todos</button>
+        <button class="tab-btn" data-cat="MECHANICAL">Mecânica</button>
+        <button class="tab-btn" data-cat="FUEL">Abastecimento</button>
+        <button class="tab-btn" data-cat="DETAILING">Estética</button>
+        <button class="tab-btn" data-cat="TYRES">Pneus</button>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Buscar vela, óleo, Gilson, etanol..." />
+      </div>
+    </section>
+
+    <!-- LISTA DE REGISTROS -->
+    <section class="ledger" id="ledgerList">
+      <div class="empty-state">
+        <h3>Conecte ao Supabase para carregar o prontuário</h3>
+        <p>Clique na engrenagem no topo direito para inserir sua Publishable Key.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: CRIAR / EDITAR REGISTRO -->
+  <div class="modal-backdrop" id="entryModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="entryModalTitle">Novo Registro</span>
+        <button class="icon-btn" onclick="closeModal('entryModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="fId" />
+
+        <div class="field">
+          <label>Categoria</label>
+          <div class="cat-selector" id="catSelector">
+            <button type="button" class="cat-opt selected" data-val="MECHANICAL">Mecânica</button>
+            <button type="button" class="cat-opt" data-val="FUEL">Abastec.</button>
+            <button type="button" class="cat-opt" data-val="DETAILING">Estética</button>
+            <button type="button" class="cat-opt" data-val="TYRES">Pneus</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Data e Hora</label>
+            <input type="datetime-local" id="fDate" />
+          </div>
+          <div class="field">
+            <label>Odômetro (km)</label>
+            <input type="number" id="fOdo" class="tabular" placeholder="Ex: 74500" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label>Valor Total (R$)</label>
+            <input type="number" id="fCost" class="tabular" step="0.01" placeholder="0.00" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label>Local / Oficina / Posto</label>
+            <input type="text" id="fLocation" placeholder="Ex: Oficina Gilson — Londrina" />
+          </div>
+        </div>
+
+        <!-- BLOCO DINÂMICO: ABASTECIMENTO -->
+        <div id="blockFuel" style="display:none; flex-direction:column; gap:14px;">
+          <div class="form-grid">
+            <div class="field">
+              <label>Combustível</label>
+              <select id="fFuelType">
+                <option value="ETANOL">Etanol</option>
+                <option value="ETANOL_ADITIVADO">Etanol Aditivado</option>
+                <option value="GASOLINA">Gasolina Comum</option>
+                <option value="GASOLINA_ADITIVADA">Gasolina Aditivada</option>
+                <option value="GASOLINA_PREMIUM">Gasolina Premium</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Preço por Litro (R$)</label>
+              <input type="number" id="fPricePerLiter" class="tabular" step="0.001" placeholder="3.89" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label>Litros</label>
+              <input type="number" id="fLiters" class="tabular" step="0.01" placeholder="35.00" inputmode="decimal" />
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <label class="toggle-row" style="padding:10px 0;">
+                <input type="checkbox" id="fFullTank" checked />
+                <span>Tanque cheio (1º clique)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO DINÂMICO: MECÂNICA -->
+        <div id="blockMechanical" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="field">
+            <label>Serviços Mecânicos (selecione quantos precisar)</label>
+            <div class="chips-wrap" id="mechChips"></div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Serviço Personalizado (separar por vírgula)</label>
+              <input type="text" id="fCustomMech" placeholder="Ex: Aprendizado CKP roda fônica" />
+            </div>
+            <div class="field">
+              <label>Próxima Revisão (km)</label>
+              <input type="number" id="fNextDueKm" class="tabular" placeholder="Ex: 84500" inputmode="numeric" />
+            </div>
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="fDiyHomeMech" />
+            <span>Feito em casa (DIY)</span>
+          </label>
+        </div>
+
+        <!-- BLOCO DINÂMICO: ESTÉTICA -->
+        <div id="blockDetailing" style="display:none; flex-direction:column; gap:14px;">
+          <div class="field">
+            <label>Serviços de Estética</label>
+            <div class="chips-wrap" id="detailChips"></div>
+          </div>
+          <div class="field">
+            <label>Produtos / Serviço Personalizado</label>
+            <input type="text" id="fCustomDetail" placeholder="Ex: Vonixx V-Floc + SiO2 Pro" />
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="fDiyHomeDetail" checked />
+            <span>Feito em casa (DIY)</span>
+          </label>
+        </div>
+
+        <!-- BLOCO DINÂMICO: PNEUS / TPMS -->
+        <div id="blockTyres" style="display:none; flex-direction:column; gap:14px;">
+          <div class="form-grid-4">
+            <div class="field"><label>Diant. Esq (PSI)</label><input type="number" id="fPsiFL" class="tabular" step="0.5" placeholder="32" /></div>
+            <div class="field"><label>Diant. Dir (PSI)</label><input type="number" id="fPsiFR" class="tabular" step="0.5" placeholder="32" /></div>
+            <div class="field"><label>Tras. Esq (PSI)</label><input type="number" id="fPsiRL" class="tabular" step="0.5" placeholder="32" /></div>
+            <div class="field"><label>Tras. Dir (PSI)</label><input type="number" id="fPsiRR" class="tabular" step="0.5" placeholder="32" /></div>
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="fTyresCold" checked />
+            <span>Pneus frios na calibragem</span>
+          </label>
+        </div>
+
+        <!-- OBSERVAÇÕES -->
+        <div class="field">
+          <label>Observações Técnicas / Peças / Códigos</label>
+          <textarea id="fNotes" placeholder="Ex: Jogo NGK BR8EIX + aprendizado de variação do CKP no scanner."></textarea>
+        </div>
+
+        <!-- FOTO / NOTA FISCAL (STORAGE BUCKET RECEIPTS) -->
+        <div class="field">
+          <label>Comprovante / Nota Fiscal (Supabase Storage: RECEIPTS)</label>
+          <div class="receipt-box">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img id="receiptPreview" class="receipt-thumb" style="display:none;" alt="Prévia NF" />
+              <div>
+                <div id="receiptStatus" style="font-size:0.82rem; color:var(--text-secondary);">Nenhuma imagem anexada</div>
+                <div style="font-size:0.7rem; color:var(--text-muted);">Compressão automática para JPEG antes do envio</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input type="file" id="fReceiptFile" accept="image/*" style="display:none;" />
+              <button type="button" class="btn-ghost" onclick="document.getElementById('fReceiptFile').click()">Anexar Foto</button>
+              <button type="button" class="btn-danger" id="btnRemoveReceipt" style="display:none;">Remover</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" onclick="closeModal('entryModal')">Cancelar</button>
+        <button type="button" class="btn-primary" id="btnSaveEntry">Salvar na Nuvem</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURAÇÃO SUPABASE -->
+  <div class="modal-backdrop" id="configModal">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header">
+        <span class="modal-title">Conexão Supabase // PLS-001-04</span>
+        <button class="icon-btn" onclick="closeModal('configModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="hint-box">
+          As credenciais ficam salvas apenas no navegador deste aparelho (<strong>localStorage</strong>) e nunca são gravadas no código do GitHub. Use sempre a <strong>Publishable key</strong> (nunca a Secret key).
+        </div>
+        <div class="field">
+          <label>Project URL (raiz, sem /rest/v1/)</label>
+          <input type="url" id="cfgUrl" class="tabular" placeholder="https://dhrvgeuftjwrwusjcvcc.supabase.co" />
+        </div>
+        <div class="field">
+          <label>Publishable Key (sb_publishable_...)</label>
+          <input type="password" id="cfgKey" class="tabular" placeholder="Cole sua Publishable key aqui" />
+        </div>
+        <div class="field">
+          <label>Nome do Bucket de Notas Fiscais</label>
+          <input type="text" id="cfgBucket" class="tabular" value="RECEIPTS" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" onclick="closeModal('configModal')">Fechar</button>
+        <button type="button" class="btn-primary" id="btnSaveConfig">Salvar e Conectar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORTAR CSV -->
+  <div class="modal-backdrop" id="csvModal">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header">
+        <span class="modal-title">Importar MANUTENCAO_ONIX.CSV</span>
+        <button class="icon-btn" onclick="closeModal('csvModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="hint-box">
+          Selecione o arquivo <strong>MANUTENCAO_ONIX.CSV</strong> exportado pelo Onix Launcher (ou sua planilha do Drive em CSV). Os registros serão convertidos e enviados para a tabela <code>maintenance_entries</code> sem duplicar IDs existentes.
+        </div>
+        <div class="field">
+          <label>Arquivo CSV</label>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" />
+        </div>
+        <div id="csvPreviewBox" style="font-size:0.8rem; color:var(--text-secondary); font-family:var(--font-mono);"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" onclick="closeModal('csvModal')">Cancelar</button>
+        <button type="button" class="btn-primary" id="btnConfirmImport" disabled>Importar Registros</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTBOX NOTA FISCAL -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) closeModal('lightboxModal')">
+    <div class="modal" style="max-width:860px;">
+      <div class="modal-header">
+        <span class="modal-title">Comprovante / Nota Fiscal</span>
+        <button class="icon-btn" onclick="closeModal('lightboxModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="align-items:center;">
+        <img id="lightboxImg" class="lightbox-img" alt="Nota Fiscal" />
+      </div>
+      <div class="modal-footer">
+        <a id="lightboxLink" href="#" target="_blank" rel="noopener" class="btn-ghost" style="text-decoration:none;">Abrir Original</a>
+        <button type="button" class="btn-primary" onclick="closeModal('lightboxModal')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ===== CONSTANTES DO ECOSSISTEMA ONIX LAUNCHER ===== */
+    const STORAGE_CFG_KEY = 'pulsar_onix_supabase_cfg_v1';
+    const DEFAULT_URL = 'https://dhrvgeuftjwrwusjcvcc.supabase.co';
+    const DEFAULT_BUCKET = 'RECEIPTS';
+
+    const MECHANICAL_SERVICES = [
+      ['OLEO_MOTOR', 'Óleo do Motor'],
+      ['FILTRO_OLEO', 'Filtro de Óleo'],
+      ['FILTRO_AR', 'Filtro de Ar'],
+      ['FILTRO_COMBUSTIVEL', 'Filtro Combustível'],
+      ['FILTRO_CABINE', 'Filtro de Cabine'],
+      ['VELAS_CABOS_BOBINA', 'Velas / Cabos / Bobina'],
+      ['CORREIA_DENTADA', 'Correia Dentada'],
+      ['CORREIA_ACESSORIOS', 'Correia Acessórios'],
+      ['LIQUIDO_ARREFECIMENTO', 'Arrefecimento'],
+      ['TERMOSTATICA_BOMBA', 'Termostática / Bomba'],
+      ['PASTILHAS_FREIO', 'Pastilhas de Freio'],
+      ['DISCOS_FREIO', 'Discos de Freio'],
+      ['FLUIDO_FREIO', 'Fluido de Freio'],
+      ['ALINHAMENTO', 'Alinhamento'],
+      ['BALANCEAMENTO', 'Balanceamento'],
+      ['RODIZIO_PNEUS', 'Rodízio de Pneus'],
+      ['AMORTECEDORES_MOLAS', 'Amortecedores / Molas'],
+      ['BIELETAS_BUCHAS_PIVOS', 'Bieletas / Buchas / Pivôs'],
+      ['BATERIA', 'Bateria'],
+      ['PALHETAS', 'Palhetas'],
+      ['ILUMINACAO_SENSORES', 'Iluminação / Sensores']
+    ];
+
+    const DETAILING_SERVICES = [
+      ['LAVAGEM_SIMPLES', 'Lavagem Simples'],
+      ['LAVAGEM_DETALHADA', 'Lavagem Detalhada'],
+      ['DESCONTAMINACAO', 'Descontaminação'],
+      ['POLIMENTO', 'Polimento'],
+      ['VITRIFICACAO', 'Vitrificação'],
+      ['SELANTE_CERA', 'Selante / Cera'],
+      ['LIMPEZA_INTERNA', 'Limpeza Interna'],
+      ['HIGIENIZACAO_OZONIO', 'Higienização / Ozônio'],
+      ['PLASTICOS_MOTOR', 'Plásticos / Motor']
+    ];
+
+    const FUEL_LABELS = {
+      ETANOL: 'Etanol',
+      ETANOL_ADITIVADO: 'Etanol Aditivado',
+      GASOLINA: 'Gasolina Comum',
+      GASOLINA_ADITIVADA: 'Gasolina Aditivada',
+      GASOLINA_PREMIUM: 'Gasolina Premium'
+    };
+
+    const CAT_LABELS = {
+      MECHANICAL: 'Mecânica',
+      FUEL: 'Abastec.',
+      DETAILING: 'Estética',
+      TYRES: 'Pneus'
+    };
+
+    const MECH_MAP = Object.fromEntries(MECHANICAL_SERVICES);
+    const DETAIL_MAP = Object.fromEntries(DETAILING_SERVICES);
+
+    /* ===== ESTADO ===== */
+    let sb = null;
+    let allEntries = [];
+    let activeFilter = 'ALL';
+    let searchTerm = '';
+    let selectedCategory = 'MECHANICAL';
+    let selectedMech = new Set();
+    let selectedDetail = new Set();
+    let currentReceiptUrl = null;
+    let pendingReceiptFile = null;
+    let parsedCsvRows = [];
+
+    /* ===== UTILITÁRIOS ===== */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtMoney(v) {
+      const n = Number(v) || 0;
+      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function fmtKm(v) {
+      const n = Number(v) || 0;
+      return n > 0 ? n.toLocaleString('pt-BR') + ' km' : '—';
+    }
+
+    function fmtDate(ms) {
+      const d = new Date(Number(ms));
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function toDatetimeLocal(ms) {
+      const d = new Date(ms || Date.now());
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (isError ? ' err' : '');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function setSyncState(state, text) {
+      const led = document.getElementById('syncLed');
+      const lbl = document.getElementById('syncText');
+      led.className = 'led ' + state;
+      lbl.textContent = text;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    /* ===== CONFIGURAÇÃO SUPABASE ===== */
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            url: (parsed.url || DEFAULT_URL).replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, ''),
+            key: (parsed.key || '').trim(),
+            bucket: (parsed.bucket || DEFAULT_BUCKET).trim()
+          };
+        }
+      } catch (_) {}
+      return { url: DEFAULT_URL, key: '', bucket: DEFAULT_BUCKET };
+    }
+
+    function saveConfig(cfg) {
+      localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(cfg));
+    }
+
+    function initSupabase() {
+      const cfg = loadConfig();
+      document.getElementById('cfgUrl').value = cfg.url;
+      document.getElementById('cfgKey').value = cfg.key;
+      document.getElementById('cfgBucket').value = cfg.bucket;
+
+      if (!cfg.url || !cfg.key) {
+        sb = null;
+        setSyncState('err', 'SEM CHAVE');
+        openModal('configModal');
+        return false;
+      }
+
+      sb = window.supabase.createClient(cfg.url, cfg.key);
+      return true;
+    }
+
+    /* ===== CARREGAMENTO DE DADOS ===== */
+    async function fetchEntries() {
+      if (!sb && !initSupabase()) return;
+      setSyncState('loading', 'SYNC...');
+      try {
+        const { data, error } = await sb
+          .from('maintenance_entries')
+          .select('*')
+          .eq('deleted', false)
+          .order('timestamp_ms', { ascending: false });
+
+        if (error) throw error;
+        allEntries = data || [];
+        setSyncState('ok', 'ONLINE');
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        setSyncState('err', 'ERRO API');
+        showToast('Erro ao consultar Supabase: ' + (err.message || err), true);
+      }
+    }
+
+    /* ===== RENDERIZAÇÃO ===== */
+    function describeEntryTitle(e) {
+      if (e.category === 'FUEL') {
+        const f = e.fuel_json || {};
+        const fuelLabel = FUEL_LABELS[f.fuelType] || f.fuelType || 'Abastecimento';
+        const liters = Number(f.liters) > 0 ? ` · ${Number(f.liters).toFixed(2).replace('.', ',')} L` : '';
+        const ppl = Number(f.pricePerLiter) > 0 ? ` (${fmtMoney(f.pricePerLiter)}/L)` : '';
+        return `${fuelLabel}${liters}${ppl}`;
+      }
+      if (e.category === 'TYRES') {
+        const p = e.services_json?.tyresPsi;
+        if (p && (p.fl || p.fr || p.rl || p.rr)) {
+          return `Calibragem TPMS · DE ${p.fl || '-'} · DD ${p.fr || '-'} · TE ${p.rl || '-'} · TD ${p.rr || '-'} PSI`;
+        }
+        return 'Calibragem / Pneus';
+      }
+      const s = e.services_json || {};
+      const items = [
+        ...(s.mechanical || []).map(k => MECH_MAP[k] || k),
+        ...(s.detailing || []).map(k => DETAIL_MAP[k] || k),
+        ...(s.custom || [])
+      ];
+      return items.length ? items.join(' + ') : (CAT_LABELS[e.category] || e.category);
+    }
+
+    function getMaxOdometer() {
+      return allEntries.reduce((m, e) => Math.max(m, Number(e.odometer_km) || 0), 0);
+    }
+
+    function renderKpis(filtered) {
+      const maxOdo = getMaxOdometer();
+      document.getElementById('kpiOdo').textContent = maxOdo > 0 ? fmtKm(maxOdo) : '—';
+      document.getElementById('kpiOdoSub').textContent = allEntries.length
+        ? `Último registro em ${fmtDate(allEntries[0].timestamp_ms)}`
+        : 'Sem registros';
+
+      const now = new Date();
+      const monthItems = allEntries.filter(e => {
+        const d = new Date(Number(e.timestamp_ms));
+        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+      });
+      const monthSum = monthItems.reduce((acc, e) => acc + (Number(e.total_cost) || 0), 0);
+      document.getElementById('kpiMonthCost').textContent = fmtMoney(monthSum);
+      document.getElementById('kpiMonthSub').textContent = `${monthItems.length} lançamento${monthItems.length === 1 ? '' : 's'} neste mês`;
+
+      const filtSum = filtered.reduce((acc, e) => acc + (Number(e.total_cost) || 0), 0);
+      document.getElementById('kpiFilteredCost').textContent = fmtMoney(filtSum);
+      document.getElementById('kpiFilteredSub').textContent = `${filtered.length} registro${filtered.length === 1 ? '' : 's'} visível(is)`;
+
+      // Próxima revisão mais próxima (por serviço único mais recente)
+      const dueByLabel = new Map();
+      for (const e of allEntries) {
+        if (e.next_due_km && Number(e.next_due_km) > 0) {
+          const lbl = describeEntryTitle(e);
+          if (!dueByLabel.has(lbl)) dueByLabel.set(lbl, { due: Number(e.next_due_km), label: lbl });
+        }
+      }
+      const dueList = Array.from(dueByLabel.values()).sort((a, b) => a.due - b.due);
+      const nextEl = document.getElementById('kpiNextDue');
+      const nextSub = document.getElementById('kpiNextDueSub');
+
+      if (!dueList.length) {
+        nextEl.textContent = '—';
+        nextEl.className = 'kpi-value tabular';
+        nextSub.textContent = 'Nenhum vencimento ativo';
+      } else {
+        const next = dueList[0];
+        const diff = maxOdo > 0 ? next.due - maxOdo : null;
+        if (diff !== null && diff <= 0) {
+          nextEl.textContent = `VENCIDO`;
+          nextEl.className = 'kpi-value tabular alert';
+          nextSub.textContent = `${next.label} (${fmtKm(next.due)})`;
+        } else if (diff !== null && diff <= 1000) {
+          nextEl.textContent = `-${diff.toLocaleString('pt-BR')} km`;
+          nextEl.className = 'kpi-value tabular accent';
+          nextSub.textContent = `${next.label} (${fmtKm(next.due)})`;
+        } else {
+          nextEl.textContent = fmtKm(next.due);
+          nextEl.className = 'kpi-value tabular';
+          nextSub.textContent = diff !== null ? `Faltam ${diff.toLocaleString('pt-BR')} km · ${next.label}` : next.label;
+        }
+      }
+    }
+
+    function renderAll() {
+      const q = searchTerm.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const filtered = allEntries.filter(e => {
+        if (activeFilter !== 'ALL' && e.category !== activeFilter) return false;
+        if (!q) return true;
+        const hay = `${describeEntryTitle(e)} ${e.location_label || ''} ${e.notes || ''} ${e.odometer_km || ''}`
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+        return hay.includes(q);
+      });
+
+      renderKpis(filtered);
+
+      const container = document.getElementById('ledgerList');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum registro encontrado</h3>
+            <p>Clique em <strong>Novo Registro</strong> para lançar o primeiro item ou ajuste os filtros acima.</p>
+          </div>`;
+        return;
+      }
+
+      const maxOdo = getMaxOdometer();
+      container.innerHTML = filtered.map(e => {
+        const title = describeEntryTitle(e);
+        const catClass = `cat-${e.category}`;
+        const catLabel = CAT_LABELS[e.category] || e.category;
+
+        let dueHtml = '';
+        if (e.next_due_km && Number(e.next_due_km) > 0) {
+          const diff = maxOdo > 0 ? Number(e.next_due_km) - maxOdo : null;
+          let cls = 'due-ok';
+          let txt = `Próx: ${fmtKm(e.next_due_km)}`;
+          if (diff !== null && diff <= 0) { cls = 'due-overdue'; txt = `VENCIDO (${fmtKm(e.next_due_km)})`; }
+          else if (diff !== null && diff <= 1000) { cls = 'due-soon'; txt = `Próx em ${diff} km`; }
+          dueHtml = `<span class="due-badge ${cls}">${escapeHtml(txt)}</span>`;
+        }
+
+        const diyHtml = e.is_diy_home ? `<span class="diy-badge">DIY</span>` : '';
+        const fullTankHtml = (e.category === 'FUEL' && e.fuel_json?.fullTank) ? `<span class="diy-badge">Tanque Cheio</span>` : '';
+        const coldTyreHtml = (e.category === 'TYRES' && e.tyres_cold) ? `<span class="diy-badge">Pneus Frios</span>` : '';
+
+        const receiptBtn = e.receipt_url
+          ? `<button class="mini-btn receipt" onclick="openLightbox('${escapeHtml(e.receipt_url)}')">NF / Foto</button>`
+          : '';
+
+        return `
+          <article class="entry-row">
+            <div class="entry-date-col">
+              <span class="entry-date tabular">${fmtDate(e.timestamp_ms)}</span>
+              <span class="entry-odo tabular">${fmtKm(e.odometer_km)}</span>
+              <span class="cat-tag ${catClass}">${escapeHtml(catLabel)}</span>
+            </div>
+            <div class="entry-main">
+              <div class="entry-title-line">
+                <span class="entry-title">${escapeHtml(title)}</span>
+                ${diyHtml}${fullTankHtml}${coldTyreHtml}${dueHtml}
+              </div>
+              ${e.location_label ? `<div class="entry-sub"><span>${escapeHtml(e.location_label)}</span></div>` : ''}
+              ${e.notes ? `<div class="entry-notes">${escapeHtml(e.notes)}</div>` : ''}
+            </div>
+            <div class="entry-right">
+              <span class="entry-cost tabular">${fmtMoney(e.total_cost)}</span>
+              <div class="row-actions">
+                ${receiptBtn}
+                <button class="mini-btn" onclick="openEditEntry(${e.id})">Editar</button>
+                <button class="mini-btn del" onclick="softDeleteEntry(${e.id})">Excluir</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    /* ===== FORMULÁRIO ===== */
+    function renderServiceChips() {
+      document.getElementById('mechChips').innerHTML = MECHANICAL_SERVICES.map(([k, lbl]) =>
+        `<span class="chip ${selectedMech.has(k) ? 'selected' : ''}" data-key="${k}" onclick="toggleChip('mech','${k}')">${escapeHtml(lbl)}</span>`
+      ).join('');
+      document.getElementById('detailChips').innerHTML = DETAILING_SERVICES.map(([k, lbl]) =>
+        `<span class="chip ${selectedDetail.has(k) ? 'selected' : ''}" data-key="${k}" onclick="toggleChip('detail','${k}')">${escapeHtml(lbl)}</span>`
+      ).join('');
+    }
+
+    window.toggleChip = function(type, key) {
+      const set = type === 'mech' ? selectedMech : selectedDetail;
+      if (set.has(key)) set.delete(key); else set.add(key);
+      renderServiceChips();
+    };
+
+    function setFormCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('#catSelector .cat-opt').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.val === cat);
+      });
+      document.getElementById('blockFuel').style.display = cat === 'FUEL' ? 'flex' : 'none';
+      document.getElementById('blockMechanical').style.display = cat === 'MECHANICAL' ? 'flex' : 'none';
+      document.getElementById('blockDetailing').style.display = cat === 'DETAILING' ? 'flex' : 'none';
+      document.getElementById('blockTyres').style.display = cat === 'TYRES' ? 'flex' : 'none';
+    }
+
+    function updateReceiptPreviewUI(url, localName) {
+      const img = document.getElementById('receiptPreview');
+      const status = document.getElementById('receiptStatus');
+      const btnRem = document.getElementById('btnRemoveReceipt');
+      if (url) {
+        img.src = url;
+        img.style.display = 'block';
+        status.textContent = localName || 'Comprovante anexado na nuvem';
+        btnRem.style.display = 'inline-flex';
+      } else {
+        img.style.display = 'none';
+        img.src = '';
+        status.textContent = 'Nenhuma imagem anexada';
+        btnRem.style.display = 'none';
+      }
+    }
+
+    function openNewEntry() {
+      if (!sb && !initSupabase()) return;
+      document.getElementById('entryModalTitle').textContent = 'Novo Registro';
+      document.getElementById('fId').value = '';
+      document.getElementById('fDate').value = toDatetimeLocal(Date.now());
+      const lastOdo = getMaxOdometer();
+      document.getElementById('fOdo').value = lastOdo > 0 ? lastOdo : '';
+      document.getElementById('fCost').value = '';
+      document.getElementById('fLocation').value = '';
+      document.getElementById('fNotes').value = '';
+      document.getElementById('fFuelType').value = 'ETANOL';
+      document.getElementById('fPricePerLiter').value = '';
+      document.getElementById('fLiters').value = '';
+      document.getElementById('fFullTank').checked = true;
+      document.getElementById('fCustomMech').value = '';
+      document.getElementById('fNextDueKm').value = '';
+      document.getElementById('fDiyHomeMech').checked = false;
+      document.getElementById('fCustomDetail').value = '';
+      document.getElementById('fDiyHomeDetail').checked = true;
+      document.getElementById('fPsiFL').value = '32';
+      document.getElementById('fPsiFR').value = '32';
+      document.getElementById('fPsiRL').value = '32';
+      document.getElementById('fPsiRR').value = '32';
+      document.getElementById('fTyresCold').checked = true;
+
+      selectedMech.clear();
+      selectedDetail.clear();
+      currentReceiptUrl = null;
+      pendingReceiptFile = null;
+      document.getElementById('fReceiptFile').value = '';
+      updateReceiptPreviewUI(null);
+      setFormCategory('MECHANICAL');
+      renderServiceChips();
+      openModal('entryModal');
+    }
+
+    window.openEditEntry = function(id) {
+      const e = allEntries.find(x => Number(x.id) === Number(id));
+      if (!e) return;
+      document.getElementById('entryModalTitle').textContent = 'Editar Registro';
+      document.getElementById('fId').value = e.id;
+      document.getElementById('fDate').value = toDatetimeLocal(Number(e.timestamp_ms));
+      document.getElementById('fOdo').value = e.odometer_km || '';
+      document.getElementById('fCost').value = Number(e.total_cost) > 0 ? Number(e.total_cost).toFixed(2) : '';
+      document.getElementById('fLocation').value = e.location_label || '';
+      document.getElementById('fNotes').value = e.notes || '';
+
+      const f = e.fuel_json || {};
+      document.getElementById('fFuelType').value = f.fuelType || 'ETANOL';
+      document.getElementById('fPricePerLiter').value = f.pricePerLiter || '';
+      document.getElementById('fLiters').value = f.liters || '';
+      document.getElementById('fFullTank').checked = f.fullTank !== false;
+
+      const s = e.services_json || {};
+      selectedMech = new Set(s.mechanical || []);
+      selectedDetail = new Set(s.detailing || []);
+      const customStr = (s.custom || []).join(', ');
+      document.getElementById('fCustomMech').value = e.category === 'MECHANICAL' ? customStr : '';
+      document.getElementById('fCustomDetail').value = e.category === 'DETAILING' ? customStr : '';
+      document.getElementById('fNextDueKm').value = e.next_due_km || '';
+      document.getElementById('fDiyHomeMech').checked = !!e.is_diy_home;
+      document.getElementById('fDiyHomeDetail').checked = !!e.is_diy_home;
+
+      const p = s.tyresPsi || {};
+      document.getElementById('fPsiFL').value = p.fl ?? 32;
+      document.getElementById('fPsiFR').value = p.fr ?? 32;
+      document.getElementById('fPsiRL').value = p.rl ?? 32;
+      document.getElementById('fPsiRR').value = p.rr ?? 32;
+      document.getElementById('fTyresCold').checked = e.tyres_cold !== false;
+
+      currentReceiptUrl = e.receipt_url || null;
+      pendingReceiptFile = null;
+      document.getElementById('fReceiptFile').value = '';
+      updateReceiptPreviewUI(currentReceiptUrl);
+      setFormCategory(e.category || 'MECHANICAL');
+      renderServiceChips();
+      openModal('entryModal');
+    };
+
+    /* Compressão de imagem no navegador (ideal para câmera do S20 FE no 4G) */
+    function compressImageToJpeg(file, maxSide = 1600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Falha ao ler imagem'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Imagem inválida'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              const ratio = Math.min(maxSide / width, maxSide / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            canvas.toBlob(blob => {
+              if (!blob) return reject(new Error('Falha ao comprimir imagem'));
+              resolve(blob);
+            }, 'image/jpeg', quality);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveEntry() {
+      if (!sb && !initSupabase()) return;
+      const btn = document.getElementById('btnSaveEntry');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      try {
+        const now = Date.now();
+        const existingId = document.getElementById('fId').value;
+        const dtVal = document.getElementById('fDate').value;
+        const tsMs = dtVal ? new Date(dtVal).getTime() : now;
+        const entryId = existingId ? Number(existingId) : tsMs;
+
+        let cost = parseFloat(document.getElementById('fCost').value) || 0;
+        let fuelJson = null;
+        let servicesJson = null;
+        let isDiyHome = false;
+        let tyresCold = true;
+        let nextDueKm = null;
+
+        if (selectedCategory === 'FUEL') {
+          const liters = parseFloat(document.getElementById('fLiters').value) || 0;
+          const ppl = parseFloat(document.getElementById('fPricePerLiter').value) || 0;
+          if (cost <= 0 && liters > 0 && ppl > 0) cost = Number((liters * ppl).toFixed(2));
+          fuelJson = {
+            fuelType: document.getElementById('fFuelType').value,
+            liters: Number(liters.toFixed(2)),
+            pricePerLiter: Number(ppl.toFixed(3)),
+            totalValue: Number(cost.toFixed(2)),
+            fullTank: document.getElementById('fFullTank').checked
+          };
+        } else if (selectedCategory === 'MECHANICAL') {
+          const custom = document.getElementById('fCustomMech').value
+            .split(',').map(s => s.trim()).filter(Boolean);
+          servicesJson = {
+            mechanical: Array.from(selectedMech),
+            detailing: [],
+            custom
+          };
+          isDiyHome = document.getElementById('fDiyHomeMech').checked;
+          const nd = parseInt(document.getElementById('fNextDueKm').value, 10);
+          if (nd > 0) nextDueKm = nd;
+        } else if (selectedCategory === 'DETAILING') {
+          const custom = document.getElementById('fCustomDetail').value
+            .split(',').map(s => s.trim()).filter(Boolean);
+          servicesJson = {
+            mechanical: [],
+            detailing: Array.from(selectedDetail),
+            custom
+          };
+          isDiyHome = document.getElementById('fDiyHomeDetail').checked;
+        } else if (selectedCategory === 'TYRES') {
+          tyresCold = document.getElementById('fTyresCold').checked;
+          servicesJson = {
+            mechanical: [],
+            detailing: [],
+            custom: [],
+            tyresPsi: {
+              fl: parseFloat(document.getElementById('fPsiFL').value) || 0,
+              fr: parseFloat(document.getElementById('fPsiFR').value) || 0,
+              rl: parseFloat(document.getElementById('fPsiRL').value) || 0,
+              rr: parseFloat(document.getElementById('fPsiRR').value) || 0
+            }
+          };
+        }
+
+        let receiptUrl = currentReceiptUrl;
+        if (pendingReceiptFile) {
+          const cfg = loadConfig();
+          const blob = await compressImageToJpeg(pendingReceiptFile);
+          const path = `nf_${entryId}_${Date.now()}.jpg`;
+          const { error: upErr } = await sb.storage
+            .from(cfg.bucket)
+            .upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+          if (upErr) throw upErr;
+          const { data: pubData } = sb.storage.from(cfg.bucket).getPublicUrl(path);
+          receiptUrl = pubData.publicUrl;
+        }
+
+        const payload = {
+          id: entryId,
+          timestamp_ms: tsMs,
+          updated_at_ms: now,
+          deleted: false,
+          category: selectedCategory,
+          odometer_km: parseInt(document.getElementById('fOdo').value, 10) || 0,
+          total_cost: Number(cost.toFixed(2)),
+          location_label: document.getElementById('fLocation').value.trim(),
+          notes: document.getElementById('fNotes').value.trim(),
+          next_due_km: nextDueKm,
+          is_diy_home: isDiyHome,
+          tyres_cold: tyresCold,
+          fuel_json: fuelJson,
+          services_json: servicesJson,
+          receipt_url: receiptUrl
+        };
+
+        const { error } = await sb
+          .from('maintenance_entries')
+          .upsert(payload, { onConflict: 'id' });
+
+        if (error) throw error;
+
+        closeModal('entryModal');
+        showToast('Registro salvo na nuvem com sucesso.');
+        await fetchEntries();
+      } catch (err) {
+        console.error(err);
+        showToast('Falha ao salvar: ' + (err.message || err), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar na Nuvem';
+      }
+    }
+
+    window.softDeleteEntry = async function(id) {
+      if (!confirm('Remover este registro do prontuário? (Sincronizará a remoção com o Onix Launcher)')) return;
+      try {
+        const { error } = await sb
+          .from('maintenance_entries')
+          .update({ deleted: true, updated_at_ms: Date.now() })
+          .eq('id', id);
+        if (error) throw error;
+        showToast('Registro removido.');
+        await fetchEntries();
+      } catch (err) {
+        showToast('Erro ao remover: ' + (err.message || err), true);
+      }
+    };
+
+    window.openLightbox = function(url) {
+      document.getElementById('lightboxImg').src = url;
+      document.getElementById('lightboxLink').href = url;
+      openModal('lightboxModal');
+    };
+
+    /* ===== IMPORTAR / EXPORTAR CSV ===== */
+    function parseCsvLine(line, sep) {
+      const out = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === sep && !inQuotes) {
+          out.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parsePtDateToMs(str) {
+      if (!str) return Date.now();
+      if (/^\d{12,14}$/.test(str)) return Number(str);
+      const br = str.match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+      if (br) {
+        return new Date(Number(br[3]), Number(br[2]) - 1, Number(br[1]), Number(br[4] || 12), Number(br[5] || 0)).getTime();
+      }
+      const d = new Date(str);
+      return isNaN(d.getTime()) ? Date.now() : d.getTime();
+    }
+
+    function parseNum(str) {
+      if (!str) return 0;
+      const cleaned = String(str).replace(/R\$/gi, '').replace(/\s/g, '').replace(/\.(?=\d{3}(?:\D|$))/g, '').replace(',', '.');
+      return parseFloat(cleaned) || 0;
+    }
+
+    function handleCsvSelected(file) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const text = String(ev.target.result || '').replace(/^\uFEFF/, '');
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+        if (lines.length < 2) {
+          document.getElementById('csvPreviewBox').textContent = 'CSV vazio ou sem linhas de dados.';
+          return;
+        }
+        const sep = (lines[0].split(';').length > lines[0].split(',').length) ? ';' : ',';
+        const headers = parseCsvLine(lines[0], sep).map(h =>
+          h.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        );
+        const idxOf = (...keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
+
+        const iDate = idxOf('data', 'date', 'timestamp');
+        const iCat = idxOf('categ', 'tipo');
+        const iOdo = idxOf('odo', 'km');
+        const iCost = idxOf('custo', 'valor', 'total');
+        const iLoc = idxOf('local', 'oficina', 'posto');
+        const iServ = idxOf('servic', 'item', 'descri');
+        const iNotes = idxOf('obs', 'nota', 'note');
+        const iNext = idxOf('prox', 'next', 'due');
+
+        const now = Date.now();
+        parsedCsvRows = lines.slice(1).map((line, idx) => {
+          const cols = parseCsvLine(line, sep);
+          const ts = parsePtDateToMs(iDate >= 0 ? cols[iDate] : '') + idx;
+          const rawCat = (iCat >= 0 ? cols[iCat] : '').toLowerCase();
+          let cat = 'MECHANICAL';
+          if (rawCat.includes('fuel') || rawCat.includes('abast') || rawCat.includes('combust')) cat = 'FUEL';
+          else if (rawCat.includes('detail') || rawCat.includes('estet') || rawCat.includes('lavag')) cat = 'DETAILING';
+          else if (rawCat.includes('tyre') || rawCat.includes('pneu') || rawCat.includes('tpms')) cat = 'TYRES';
+
+          const cost = parseNum(iCost >= 0 ? cols[iCost] : 0);
+          const servText = iServ >= 0 ? cols[iServ] : '';
+          const customList = servText ? servText.split(/[+|,]/).map(s => s.trim()).filter(Boolean) : [];
+          const nextDue = parseInt(parseNum(iNext >= 0 ? cols[iNext] : 0), 10) || null;
+
+          return {
+            id: ts,
+            timestamp_ms: ts,
+            updated_at_ms: now,
+            deleted: false,
+            category: cat,
+            odometer_km: parseInt(parseNum(iOdo >= 0 ? cols[iOdo] : 0), 10) || 0,
+            total_cost: Number(cost.toFixed(2)),
+            location_label: iLoc >= 0 ? cols[iLoc] : '',
+            notes: iNotes >= 0 ? cols[iNotes] : '',
+            next_due_km: nextDue,
+            is_diy_home: false,
+            tyres_cold: true,
+            fuel_json: cat === 'FUEL' ? { fuelType: 'ETANOL', liters: 0, pricePerLiter: 0, totalValue: cost, fullTank: true } : null,
+            services_json: cat !== 'FUEL' ? { mechanical: [], detailing: [], custom: customList } : null,
+            receipt_url: null
+          };
+        });
+
+        document.getElementById('csvPreviewBox').textContent =
+          `${parsedCsvRows.length} registros prontos para importação (separador "${sep}").`;
+        document.getElementById('btnConfirmImport').disabled = parsedCsvRows.length === 0;
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function exportBackupCsv() {
+      if (!allEntries.length) {
+        showToast('Nenhum registro para exportar.', true);
+        return;
+      }
+      const header = ['Data', 'Categoria', 'Odometro_KM', 'Servicos_Resumo', 'Valor_BRL', 'Local', 'Proxima_Revisao_KM', 'Observacoes', 'Nota_Fiscal_URL'];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = allEntries.map(e => [
+        fmtDate(e.timestamp_ms),
+        e.category,
+        e.odometer_km,
+        describeEntryTitle(e),
+        Number(e.total_cost || 0).toFixed(2).replace('.', ','),
+        e.location_label || '',
+        e.next_due_km || '',
+        e.notes || '',
+        e.receipt_url || ''
+      ].map(esc).join(';'));
+
+      const csv = '\uFEFF' + [header.join(';'), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `MANUTENCAO_ONIX_CLOUD_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+
+    /* ===== EVENT LISTENERS ===== */
+    document.getElementById('btnNewEntry').addEventListener('click', openNewEntry);
+    document.getElementById('btnSaveEntry').addEventListener('click', saveEntry);
+    document.getElementById('btnRefresh').addEventListener('click', fetchEntries);
+    document.getElementById('btnExportCsv').addEventListener('click', exportBackupCsv);
+    document.getElementById('btnConfig').addEventListener('click', () => openModal('configModal'));
+    document.getElementById('btnImportCsv').addEventListener('click', () => {
+      parsedCsvRows = [];
+      document.getElementById('csvFileInput').value = '';
+      document.getElementById('csvPreviewBox').textContent = '';
+      document.getElementById('btnConfirmImport').disabled = true;
+      openModal('csvModal');
+    });
+
+    document.getElementById('btnSaveConfig').addEventListener('click', async () => {
+      const url = document.getElementById('cfgUrl').value.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+      const key = document.getElementById('cfgKey').value.trim();
+      const bucket = document.getElementById('cfgBucket').value.trim() || DEFAULT_BUCKET;
+      if (!url || !key) {
+        showToast('Preencha a URL e a Publishable Key.', true);
+        return;
+      }
+      saveConfig({ url, key, bucket });
+      initSupabase();
+      closeModal('configModal');
+      await fetchEntries();
+    });
+
+    document.querySelectorAll('#catSelector .cat-opt').forEach(btn => {
+      btn.addEventListener('click', () => setFormCategory(btn.dataset.val));
+    });
+
+    document.querySelectorAll('#filterTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.cat;
+        renderAll();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchTerm = e.target.value;
+      renderAll();
+    });
+
+    // Cálculo automático de abastecimento (Litros × Preço/L = Total)
+    function recalcFuel(source) {
+      if (selectedCategory !== 'FUEL') return;
+      const litersEl = document.getElementById('fLiters');
+      const priceEl = document.getElementById('fPricePerLiter');
+      const costEl = document.getElementById('fCost');
+      const liters = parseFloat(litersEl.value) || 0;
+      const price = parseFloat(priceEl.value) || 0;
+      const cost = parseFloat(costEl.value) || 0;
+
+      if ((source === 'liters' || source === 'price') && liters > 0 && price > 0) {
+        costEl.value = (liters * price).toFixed(2);
+      } else if (source === 'cost' && cost > 0 && price > 0) {
+        litersEl.value = (cost / price).toFixed(2);
+      }
+    }
+    document.getElementById('fLiters').addEventListener('input', () => recalcFuel('liters'));
+    document.getElementById('fPricePerLiter').addEventListener('input', () => recalcFuel('price'));
+    document.getElementById('fCost').addEventListener('input', () => recalcFuel('cost'));
+
+    document.getElementById('fReceiptFile').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      pendingReceiptFile = file;
+      const previewUrl = URL.createObjectURL(file);
+      updateReceiptPreviewUI(previewUrl, `Pronto p/ envio: ${file.name}`);
+    });
+
+    document.getElementById('btnRemoveReceipt').addEventListener('click', () => {
+      pendingReceiptFile = null;
+      currentReceiptUrl = null;
+      document.getElementById('fReceiptFile').value = '';
+      updateReceiptPreviewUI(null);
+    });
+
+    document.getElementById('csvFileInput').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (file) handleCsvSelected(file);
+    });
+
+    document.getElementById('btnConfirmImport').addEventListener('click', async () => {
+      if (!parsedCsvRows.length) return;
+      const btn = document.getElementById('btnConfirmImport');
+      btn.disabled = true;
+      btn.textContent = 'Importando...';
+      try {
+        const { error } = await sb
+          .from('maintenance_entries')
+          .upsert(parsedCsvRows, { onConflict: 'id' });
+        if (error) throw error;
+        closeModal('csvModal');
+        showToast(`${parsedCsvRows.length} registros importados para a nuvem.`);
+        await fetchEntries();
+      } catch (err) {
+        showToast('Erro na importação: ' + (err.message || err), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Importar Registros';
+      }
+    });
+
+    /* ===== BOOT ===== */
+    if (initSupabase()) {
+      fetchEntries();
+    }
+  </script>
+</body>
+</html>
