@@ -27,6 +27,8 @@
       --pulsar-yellow-glow: rgba(255, 204, 0, 0.35);
       --c8-crimson: #E11D48;
       --c8-crimson-dim: rgba(225, 29, 72, 0.14);
+      --cat-elec: #FB923C;
+      --cat-elec-dim: rgba(251, 146, 60, 0.13);
       --cat-fuel: #38BDF8;
       --cat-fuel-dim: rgba(56, 189, 248, 0.12);
       --cat-detail: #C084FC;
@@ -136,15 +138,8 @@
       border-bottom: 3px solid transparent;
     }
 
-    .brand-rule::before {
-      left: 0;
-      border-left: 5px solid var(--pulsar-yellow);
-    }
-
-    .brand-rule::after {
-      right: 0;
-      border-right: 5px solid var(--pulsar-yellow);
-    }
+    .brand-rule::before { left: 0; border-left: 5px solid var(--pulsar-yellow); }
+    .brand-rule::after { right: 0; border-right: 5px solid var(--pulsar-yellow); }
 
     .brand-sub {
       font-size: 0.62rem;
@@ -304,7 +299,7 @@
 
     .btn-danger:hover { background: var(--c8-crimson); color: #FFF; }
 
-    /* ===== C8 OPEN KPI STRIP (SEM CAIXOTES) ===== */
+    /* ===== C8 OPEN KPI STRIP ===== */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -321,6 +316,15 @@
       border-left: 1px solid var(--hairline);
     }
 
+    .kpi-cell.clickable {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .kpi-cell.clickable:hover {
+      background: rgba(255, 204, 0, 0.035);
+    }
+
     .kpi-label {
       font-size: 0.67rem;
       font-weight: 700;
@@ -330,7 +334,14 @@
       margin-bottom: 8px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
+    }
+
+    .kpi-link {
+      font-size: 0.62rem;
+      color: var(--pulsar-yellow);
+      letter-spacing: 0.08em;
     }
 
     .kpi-value {
@@ -381,6 +392,9 @@
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .tab-btn:hover { color: var(--text-primary); border-color: var(--hairline); }
@@ -389,6 +403,13 @@
       color: var(--pulsar-yellow);
       border-color: var(--pulsar-yellow);
       background: var(--pulsar-yellow-dim);
+    }
+
+    .tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
     }
 
     .search-wrap {
@@ -430,7 +451,7 @@
 
     .entry-row {
       display: grid;
-      grid-template-columns: 112px 1fr auto;
+      grid-template-columns: 116px 1fr auto;
       gap: 18px;
       padding: 18px 10px;
       border-bottom: 1px solid var(--hairline);
@@ -470,6 +491,7 @@
     }
 
     .cat-MECHANICAL { color: var(--pulsar-yellow); background: var(--pulsar-yellow-dim); border-left: 2px solid var(--pulsar-yellow); }
+    .cat-ELECTRICAL { color: var(--cat-elec); background: var(--cat-elec-dim); border-left: 2px solid var(--cat-elec); }
     .cat-FUEL { color: var(--cat-fuel); background: var(--cat-fuel-dim); border-left: 2px solid var(--cat-fuel); }
     .cat-DETAILING { color: var(--cat-detail); background: var(--cat-detail-dim); border-left: 2px solid var(--cat-detail); }
     .cat-TYRES { color: var(--cat-tyres); background: var(--cat-tyres-dim); border-left: 2px solid var(--cat-tyres); }
@@ -506,16 +528,23 @@
       border-radius: 2px;
     }
 
+    .due-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
     .due-badge {
       font-size: 0.68rem;
       font-weight: 700;
       font-family: var(--font-mono);
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 2px;
     }
 
-    .due-ok { color: var(--text-secondary); background: var(--bg-elevated); }
-    .due-soon { color: var(--pulsar-yellow); background: var(--pulsar-yellow-dim); }
+    .due-ok { color: var(--text-secondary); background: var(--bg-elevated); border-left: 2px solid var(--hairline-strong); }
+    .due-soon { color: var(--pulsar-yellow); background: var(--pulsar-yellow-dim); border-left: 2px solid var(--pulsar-yellow); }
     .due-overdue { color: #FDA4AF; background: var(--c8-crimson-dim); border: 1px solid rgba(225, 29, 72, 0.4); }
 
     .entry-sub {
@@ -574,6 +603,110 @@
     .mini-btn.receipt { border-color: rgba(255, 204, 0, 0.35); color: var(--pulsar-yellow); }
     .mini-btn.del:hover { border-color: var(--c8-crimson); color: #FB7185; }
 
+    /* ===== PREVENTIVE HEALTH DASHBOARD (C8 LINEAR GAUGES) ===== */
+    .preventive-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .preventive-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .preventive-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .comp-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 190px auto;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .comp-row:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .comp-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .comp-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-family: var(--font-mono);
+    }
+
+    .gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gauge-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+
+    .gauge-fill {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .gauge-fill.ok { background: linear-gradient(90deg, #34D399, #6EE7B7); }
+    .gauge-fill.soon { background: linear-gradient(90deg, #F59E0B, #FFCC00); }
+    .gauge-fill.overdue { background: linear-gradient(90deg, #BE123C, #FB7185); }
+    .gauge-fill.none { background: var(--hairline-strong); }
+
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .comp-status-col {
+      text-align: right;
+    }
+
+    .comp-remaining {
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .comp-remaining.ok { color: var(--cat-tyres); }
+    .comp-remaining.soon { color: var(--pulsar-yellow); }
+    .comp-remaining.overdue { color: #FB7185; }
+    .comp-remaining.none { color: var(--text-muted); }
+
+    .comp-next-km {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
     .empty-state {
       text-align: center;
       padding: 64px 20px;
@@ -607,7 +740,7 @@
 
     .modal {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       background: var(--bg-surface);
       border: 1px solid var(--hairline-strong);
       border-top: 2px solid var(--pulsar-yellow);
@@ -702,7 +835,7 @@
 
     .cat-selector {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
     }
 
@@ -712,7 +845,7 @@
       color: var(--text-secondary);
       padding: 10px 6px;
       border-radius: 4px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -754,6 +887,79 @@
       color: var(--pulsar-yellow);
       font-weight: 600;
     }
+
+    .chip.elec.selected {
+      background: var(--cat-elec-dim);
+      border-color: var(--cat-elec);
+      color: var(--cat-elec);
+    }
+
+    /* Bloco de Projeção Automática no Formulário */
+    .proj-box {
+      border: 1px solid var(--hairline-strong);
+      border-left: 2px solid var(--pulsar-yellow);
+      border-radius: 4px;
+      background: rgba(10, 13, 16, 0.6);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .proj-box-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pulsar-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+    }
+
+    .proj-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(35, 43, 53, 0.7);
+    }
+
+    .proj-item-label {
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proj-item-label small {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .proj-item input {
+      width: 112px;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline-strong);
+      color: var(--pulsar-yellow);
+      padding: 6px 8px;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      text-align: right;
+      outline: none;
+    }
+
+    .proj-item input:focus { border-color: var(--pulsar-yellow); }
 
     .toggle-row {
       display: flex;
@@ -853,9 +1059,21 @@
         padding-top: 4px;
       }
 
-      .form-grid { grid-template-columns: 1fr; }
+      .comp-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .comp-status-col {
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+
+      .form-grid, .proj-grid { grid-template-columns: 1fr; }
       .form-grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .cat-selector { grid-template-columns: repeat(2, 1fr); }
+      .cat-selector { grid-template-columns: repeat(3, 1fr); }
       .brand-sub { display: none; }
       .sync-pill span.sync-label { display: none; }
     }
@@ -867,22 +1085,18 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <!-- Emblema Vetorial Pulsar Engenharia -->
         <svg class="brand-emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pulsar Engenharia">
           <line x1="50" y1="4" x2="50" y2="96" stroke="#2D3644" stroke-width="2" />
           <line x1="4" y1="50" x2="96" y2="50" stroke="#2D3644" stroke-width="2" />
           <circle cx="50" cy="50" r="36" stroke="#2D3644" stroke-width="2.2" />
           <circle cx="50" cy="50" r="26" stroke="#2D3644" stroke-width="1.8" stroke-dasharray="5 5" />
-          <!-- Arcos Pulsar Amarelo -->
           <path d="M 68 18 A 36 36 0 0 1 82 32" stroke="#FFCC00" stroke-width="2.6" stroke-dasharray="6 3" />
           <path d="M 32 82 A 36 36 0 0 1 18 68" stroke="#FFCC00" stroke-width="2.6" stroke-dasharray="6 3" />
           <path d="M 62 27 A 26 26 0 0 1 73 38" stroke="#FFCC00" stroke-width="3.2" />
           <path d="M 38 73 A 26 26 0 0 1 27 62" stroke="#FFCC00" stroke-width="3.2" />
-          <!-- Feixe diagonal -->
           <line x1="27" y1="73" x2="73" y2="27" stroke="#F8FAFC" stroke-width="3.2" />
           <circle cx="73" cy="27" r="4.5" fill="#F8FAFC" />
           <circle cx="27" cy="73" r="4.5" fill="#F8FAFC" />
-          <!-- Nucleo central -->
           <circle cx="50" cy="50" r="9.5" fill="#FFCC00" />
           <circle cx="50" cy="50" r="4" fill="#0A0D10" />
         </svg>
@@ -902,7 +1116,7 @@
         <button class="icon-btn" id="btnRefresh" title="Sincronizar agora">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         </button>
-        <button class="icon-btn" id="btnImportCsv" title="Importar MANUTENCAO_ONIX.CSV">
+        <button class="icon-btn" id="btnImportCsv" title="Importar CSV de Manutenção">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </button>
         <button class="icon-btn" id="btnExportCsv" title="Exportar backup CSV">
@@ -945,8 +1159,11 @@
         <div class="kpi-value tabular" id="kpiFilteredCost">R$ 0,00</div>
         <div class="kpi-sub" id="kpiFilteredSub">0 registros visíveis</div>
       </div>
-      <div class="kpi-cell">
-        <div class="kpi-label">Próxima Revisão</div>
+      <div class="kpi-cell clickable" id="kpiNextDueCell" title="Abrir painel de projeção preventiva por componente">
+        <div class="kpi-label">
+          <span>Próxima Troca</span>
+          <span class="kpi-link">VER PLANO →</span>
+        </div>
         <div class="kpi-value tabular" id="kpiNextDue">—</div>
         <div class="kpi-sub" id="kpiNextDueSub">Nenhum vencimento ativo</div>
       </div>
@@ -957,17 +1174,22 @@
       <div class="filter-tabs" id="filterTabs">
         <button class="tab-btn active" data-cat="ALL">Todos</button>
         <button class="tab-btn" data-cat="MECHANICAL">Mecânica</button>
+        <button class="tab-btn" data-cat="ELECTRICAL">Elétrica</button>
         <button class="tab-btn" data-cat="FUEL">Abastecimento</button>
         <button class="tab-btn" data-cat="DETAILING">Estética</button>
         <button class="tab-btn" data-cat="TYRES">Pneus</button>
+        <button class="tab-btn" data-cat="PREVENTIVE" id="tabPreventive">
+          <span class="tab-dot" id="preventiveDot" style="background:var(--cat-tyres);"></span>
+          Preventiva
+        </button>
       </div>
-      <div class="search-wrap">
+      <div class="search-wrap" id="searchWrap">
         <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="Buscar vela, óleo, Gilson, etanol..." />
+        <input type="search" class="search-input" id="searchInput" placeholder="Buscar vela, óleo, farol, Gilson..." />
       </div>
     </section>
 
-    <!-- LISTA DE REGISTROS -->
+    <!-- LISTA DE REGISTROS OU PAINEL PREVENTIVO -->
     <section class="ledger" id="ledgerList">
       <div class="empty-state">
         <h3>Conecte ao Supabase para carregar o prontuário</h3>
@@ -990,6 +1212,7 @@
           <label>Categoria</label>
           <div class="cat-selector" id="catSelector">
             <button type="button" class="cat-opt selected" data-val="MECHANICAL">Mecânica</button>
+            <button type="button" class="cat-opt" data-val="ELECTRICAL">Elétrica</button>
             <button type="button" class="cat-opt" data-val="FUEL">Abastec.</button>
             <button type="button" class="cat-opt" data-val="DETAILING">Estética</button>
             <button type="button" class="cat-opt" data-val="TYRES">Pneus</button>
@@ -1002,8 +1225,8 @@
             <input type="datetime-local" id="fDate" />
           </div>
           <div class="field">
-            <label>Odômetro (km)</label>
-            <input type="number" id="fOdo" class="tabular" placeholder="Ex: 74500" inputmode="numeric" />
+            <label>Odômetro no Serviço (km)</label>
+            <input type="number" id="fOdo" class="tabular" placeholder="Ex: 151800" inputmode="numeric" />
           </div>
           <div class="field">
             <label>Valor Total (R$)</label>
@@ -1011,7 +1234,7 @@
           </div>
           <div class="field">
             <label>Local / Oficina / Posto</label>
-            <input type="text" id="fLocation" placeholder="Ex: Oficina Gilson — Londrina" />
+            <input type="text" id="fLocation" placeholder="Ex: GP Car (Gilson) — Londrina" />
           </div>
         </div>
 
@@ -1048,7 +1271,7 @@
         <!-- BLOCO DINÂMICO: MECÂNICA -->
         <div id="blockMechanical" style="display:flex; flex-direction:column; gap:14px;">
           <div class="field">
-            <label>Serviços Mecânicos (selecione quantos precisar)</label>
+            <label>Componentes / Serviços Mecânicos</label>
             <div class="chips-wrap" id="mechChips"></div>
           </div>
           <div class="form-grid">
@@ -1057,14 +1280,39 @@
               <input type="text" id="fCustomMech" placeholder="Ex: Aprendizado CKP roda fônica" />
             </div>
             <div class="field">
-              <label>Próxima Revisão (km)</label>
-              <input type="number" id="fNextDueKm" class="tabular" placeholder="Ex: 84500" inputmode="numeric" />
+              <label>Próxima Revisão Geral (km — opcional)</label>
+              <input type="number" id="fNextDueKm" class="tabular" placeholder="Auto pelo menor prazo" inputmode="numeric" />
             </div>
           </div>
           <label class="toggle-row">
             <input type="checkbox" id="fDiyHomeMech" />
             <span>Feito em casa (DIY)</span>
           </label>
+        </div>
+
+        <!-- BLOCO DINÂMICO: ELÉTRICA -->
+        <div id="blockElectrical" style="display:none; flex-direction:column; gap:14px;">
+          <div class="field">
+            <label>Itens Elétricos / Iluminação / Multimídia</label>
+            <div class="chips-wrap" id="elecChips"></div>
+          </div>
+          <div class="field">
+            <label>Componente / Detalhe Personalizado (separar por vírgula)</label>
+            <input type="text" id="fCustomElec" placeholder="Ex: Lâmpada H4 LED 6000K, Central H-Tech, Retrovisor OnStar" />
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="fDiyHomeElec" />
+            <span>Feito em casa (DIY)</span>
+          </label>
+        </div>
+
+        <!-- PROJEÇÃO AUTOMÁTICA POR COMPONENTE (MECÂNICA & ELÉTRICA) -->
+        <div id="blockComponentProjections" class="proj-box" style="display:none;">
+          <div class="proj-box-title">
+            <span>Projeção Automática por Componente (km)</span>
+            <span style="font-weight:500; color:var(--text-muted); font-size:0.65rem;">Editável individualmente</span>
+          </div>
+          <div class="proj-grid" id="componentDueGrid"></div>
         </div>
 
         <!-- BLOCO DINÂMICO: ESTÉTICA -->
@@ -1103,7 +1351,7 @@
           <textarea id="fNotes" placeholder="Ex: Jogo NGK BR8EIX + aprendizado de variação do CKP no scanner."></textarea>
         </div>
 
-        <!-- FOTO / NOTA FISCAL (STORAGE BUCKET RECEIPTS) -->
+        <!-- FOTO / NOTA FISCAL -->
         <div class="field">
           <label>Comprovante / Nota Fiscal (Supabase Storage: RECEIPTS)</label>
           <div class="receipt-box">
@@ -1126,6 +1374,29 @@
       <div class="modal-footer">
         <button type="button" class="btn-ghost" onclick="closeModal('entryModal')">Cancelar</button>
         <button type="button" class="btn-primary" id="btnSaveEntry">Salvar na Nuvem</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AJUSTAR INTERVALOS PREVENTIVOS -->
+  <div class="modal-backdrop" id="intervalsModal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header">
+        <span class="modal-title">Intervalos Preventivos // Onix 1.0 SPE/4</span>
+        <button class="icon-btn" onclick="closeModal('intervalsModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="hint-box">
+          Defina o intervalo padrão (em km) para projeção automática de cada componente. Deixe em <strong>0</strong> para desativar a projeção daquele item. Ex.: ao mudar para velas Iridium, você pode ajustar para <strong>50.000 km</strong>.
+        </div>
+        <div class="proj-grid" id="intervalsGrid"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn-ghost" id="btnResetIntervals">Restaurar Padrão</button>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn-ghost" onclick="closeModal('intervalsModal')">Cancelar</button>
+          <button type="button" class="btn-primary" id="btnSaveIntervals">Salvar Intervalos</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1165,12 +1436,12 @@
   <div class="modal-backdrop" id="csvModal">
     <div class="modal" style="max-width:560px;">
       <div class="modal-header">
-        <span class="modal-title">Importar MANUTENCAO_ONIX.CSV</span>
+        <span class="modal-title">Importar CSV de Manutenção</span>
         <button class="icon-btn" onclick="closeModal('csvModal')">&times;</button>
       </div>
       <div class="modal-body">
         <div class="hint-box">
-          Selecione o arquivo <strong>MANUTENCAO_ONIX.CSV</strong> exportado pelo Onix Launcher (ou sua planilha do Drive em CSV). Os registros serão convertidos e enviados para a tabela <code>maintenance_entries</code> sem duplicar IDs existentes.
+          Selecione o arquivo CSV exportado pelo Onix Launcher ou sua planilha convertida. Os registros serão enviados para a tabela <code>maintenance_entries</code> sem duplicar IDs existentes.
         </div>
         <div class="field">
           <label>Arquivo CSV</label>
@@ -1207,6 +1478,7 @@
   <script>
     /* ===== CONSTANTES DO ECOSSISTEMA ONIX LAUNCHER ===== */
     const STORAGE_CFG_KEY = 'pulsar_onix_supabase_cfg_v1';
+    const STORAGE_INTERVALS_KEY = 'pulsar_onix_intervals_v1';
     const DEFAULT_URL = 'https://dhrvgeuftjwrwusjcvcc.supabase.co';
     const DEFAULT_BUCKET = 'RECEIPTS';
 
@@ -1234,6 +1506,23 @@
       ['ILUMINACAO_SENSORES', 'Iluminação / Sensores']
     ];
 
+    const ELECTRICAL_SERVICES = [
+      ['FAROL_BAIXO_ALTO', 'Farol Baixo / Alto (H4)'],
+      ['FAROL_NEBLINA', 'Farol de Neblina'],
+      ['LANTERNA_MEIA_LUZ', 'Lanterna / Meia-luz'],
+      ['LUZ_FREIO', 'Luz de Freio / Brake'],
+      ['SETA_PISCA', 'Seta / Pisca'],
+      ['LUZ_RE_PLACA', 'Luz de Ré / Placa'],
+      ['ILUMINACAO_INTERNA', 'Iluminação Interna'],
+      ['CENTRAL_MULTIMIDIA_SOM', 'Rádio / Multimídia / Som'],
+      ['BATERIA', 'Bateria / Alternador'],
+      ['FUSIVEIS_RELES', 'Fusíveis / Relés'],
+      ['SENSORES_MODULOS', 'Sensores / Módulos / CAN'],
+      ['RETROVISOR_VIDROS_TRAVAS', 'Retrovisor / Vidros / Travas'],
+      ['ALARME_CAMERA_PDC', 'Câmera / Sensor PDC / Alarme'],
+      ['CHICOTE_ATERRAMENTO', 'Chicote / Aterramento']
+    ];
+
     const DETAILING_SERVICES = [
       ['LAVAGEM_SIMPLES', 'Lavagem Simples'],
       ['LAVAGEM_DETALHADA', 'Lavagem Detalhada'],
@@ -1246,6 +1535,69 @@
       ['PLASTICOS_MOTOR', 'Plásticos / Motor']
     ];
 
+    /* Intervalos padrão (km) para projeção automática — Chevrolet Onix 1.0 SPE/4 */
+    const DEFAULT_COMPONENT_INTERVALS = {
+      OLEO_MOTOR: 10000,
+      FILTRO_OLEO: 10000,
+      FILTRO_AR: 10000,
+      FILTRO_COMBUSTIVEL: 10000,
+      FILTRO_CABINE: 10000,
+      ALINHAMENTO: 10000,
+      BALANCEAMENTO: 10000,
+      RODIZIO_PNEUS: 10000,
+      FLUIDO_FREIO: 20000,
+      VELAS_CABOS_BOBINA: 30000,
+      PASTILHAS_FREIO: 30000,
+      BATERIA: 40000,
+      CORREIA_DENTADA: 50000,
+      CORREIA_ACESSORIOS: 50000,
+      LIQUIDO_ARREFECIMENTO: 50000,
+      TERMOSTATICA_BOMBA: 50000,
+      DISCOS_FREIO: 60000
+    };
+
+    const TRACKED_COMPONENT_LABELS = {
+      OLEO_MOTOR: 'Óleo do Motor',
+      FILTRO_OLEO: 'Filtro de Óleo',
+      FILTRO_AR: 'Filtro de Ar',
+      FILTRO_COMBUSTIVEL: 'Filtro de Combustível',
+      FILTRO_CABINE: 'Filtro de Cabine',
+      CORREIA_DENTADA: 'Correia Dentada',
+      CORREIA_ACESSORIOS: 'Correia de Acessórios',
+      VELAS_CABOS_BOBINA: 'Velas / Cabos / Bobina',
+      LIQUIDO_ARREFECIMENTO: 'Líquido de Arrefecimento',
+      TERMOSTATICA_BOMBA: 'Termostática / Bomba d\'Água',
+      FLUIDO_FREIO: 'Fluido de Freio',
+      PASTILHAS_FREIO: 'Pastilhas de Freio',
+      DISCOS_FREIO: 'Discos de Freio',
+      ALINHAMENTO: 'Alinhamento',
+      BALANCEAMENTO: 'Balanceamento',
+      RODIZIO_PNEUS: 'Rodízio de Pneus',
+      BATERIA: 'Bateria'
+    };
+
+    /* Reconhecimento automático para registros antigos importados via CSV (services_json.custom) */
+    const LEGACY_CUSTOM_MATCHERS = [
+      ['OLEO_MOTOR', /\boleo\b(?!.*filtro)/],
+      ['OLEO_MOTOR', /oleo\s*(0w20|5w30|motor|sintetico)/],
+      ['FILTRO_OLEO', /filtro.*oleo/],
+      ['FILTRO_AR', /filtro.*ar\b/],
+      ['FILTRO_COMBUSTIVEL', /filtro.*combust/],
+      ['FILTRO_CABINE', /filtro.*(cabine|polen)/],
+      ['CORREIA_DENTADA', /correia\s*dentada/],
+      ['CORREIA_ACESSORIOS', /correia\s*(lisa|acessor|alternador|poly)/],
+      ['VELAS_CABOS_BOBINA', /\b(vela|velas|cabo.*vela|bobina)\b/],
+      ['LIQUIDO_ARREFECIMENTO', /(arrefecimento|aditivo.*radiador|troca.*aditivo)/],
+      ['TERMOSTATICA_BOMBA', /(bomba\s*d.?agua|termostatica)/],
+      ['FLUIDO_FREIO', /fluido.*freio/],
+      ['PASTILHAS_FREIO', /pastilha/],
+      ['DISCOS_FREIO', /disco.*freio/],
+      ['ALINHAMENTO', /alinhamento/],
+      ['BALANCEAMENTO', /balanceamento/],
+      ['RODIZIO_PNEUS', /rodizio/],
+      ['BATERIA', /\bbateria\b/]
+    ];
+
     const FUEL_LABELS = {
       ETANOL: 'Etanol',
       ETANOL_ADITIVADO: 'Etanol Aditivado',
@@ -1256,22 +1608,27 @@
 
     const CAT_LABELS = {
       MECHANICAL: 'Mecânica',
+      ELECTRICAL: 'Elétrica',
       FUEL: 'Abastec.',
       DETAILING: 'Estética',
       TYRES: 'Pneus'
     };
 
     const MECH_MAP = Object.fromEntries(MECHANICAL_SERVICES);
+    const ELEC_MAP = Object.fromEntries(ELECTRICAL_SERVICES);
     const DETAIL_MAP = Object.fromEntries(DETAILING_SERVICES);
 
     /* ===== ESTADO ===== */
     let sb = null;
     let allEntries = [];
+    let componentIntervals = loadIntervals();
     let activeFilter = 'ALL';
     let searchTerm = '';
     let selectedCategory = 'MECHANICAL';
     let selectedMech = new Set();
+    let selectedElec = new Set();
     let selectedDetail = new Set();
+    let formComponentDue = {}; // { key: { dueKm: number|'', manual: boolean } }
     let currentReceiptUrl = null;
     let pendingReceiptFile = null;
     let parsedCsvRows = [];
@@ -1284,6 +1641,10 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function normStr(str) {
+      return String(str ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
 
     function fmtMoney(v) {
@@ -1317,14 +1678,25 @@
     }
 
     function setSyncState(state, text) {
-      const led = document.getElementById('syncLed');
-      const lbl = document.getElementById('syncText');
-      led.className = 'led ' + state;
-      lbl.textContent = text;
+      document.getElementById('syncLed').className = 'led ' + state;
+      document.getElementById('syncText').textContent = text;
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function loadIntervals() {
+      try {
+        const raw = localStorage.getItem(STORAGE_INTERVALS_KEY);
+        if (raw) return { ...DEFAULT_COMPONENT_INTERVALS, ...JSON.parse(raw) };
+      } catch (_) {}
+      return { ...DEFAULT_COMPONENT_INTERVALS };
+    }
+
+    function saveIntervals(map) {
+      componentIntervals = { ...DEFAULT_COMPONENT_INTERVALS, ...map };
+      localStorage.setItem(STORAGE_INTERVALS_KEY, JSON.stringify(componentIntervals));
+    }
 
     /* ===== CONFIGURAÇÃO SUPABASE ===== */
     function loadConfig() {
@@ -1385,7 +1757,186 @@
       }
     }
 
-    /* ===== RENDERIZAÇÃO ===== */
+    /* ===== MOTOR DE PROJEÇÃO PREVENTIVA POR COMPONENTE ===== */
+    function extractEntryTrackedComponents(entry) {
+      const found = new Set();
+      const s = entry.services_json || {};
+      (s.mechanical || []).forEach(k => { if (TRACKED_COMPONENT_LABELS[k]) found.add(k); });
+      (s.electrical || []).forEach(k => { if (TRACKED_COMPONENT_LABELS[k]) found.add(k); });
+      if (s.componentDueKm && typeof s.componentDueKm === 'object') {
+        Object.keys(s.componentDueKm).forEach(k => { if (TRACKED_COMPONENT_LABELS[k]) found.add(k); });
+      }
+      if (Array.isArray(s.custom) && s.custom.length) {
+        const joined = normStr(s.custom.join(' | '));
+        for (const [key, rx] of LEGACY_CUSTOM_MATCHERS) {
+          if (rx.test(joined)) found.add(key);
+        }
+      }
+      return Array.from(found);
+    }
+
+    function getMaxOdometer() {
+      return allEntries.reduce((m, e) => Math.max(m, Number(e.odometer_km) || 0), 0);
+    }
+
+    function computePreventivePlan() {
+      const maxOdo = getMaxOdometer();
+      // Mais recente primeiro (por data e desempate por odômetro)
+      const sorted = [...allEntries].sort((a, b) => {
+        const dt = (Number(b.timestamp_ms) || 0) - (Number(a.timestamp_ms) || 0);
+        if (dt !== 0) return dt;
+        return (Number(b.odometer_km) || 0) - (Number(a.odometer_km) || 0);
+      });
+
+      const byComp = {};
+      const latestEntryByComp = {};
+
+      for (const compKey of Object.keys(TRACKED_COMPONENT_LABELS)) {
+        const intervalKm = Number(componentIntervals[compKey]) || 0;
+        let matchedEntry = null;
+        let explicitDue = 0;
+
+        for (const e of sorted) {
+          const comps = extractEntryTrackedComponents(e);
+          if (!comps.includes(compKey)) continue;
+          const eExplicit = Number(e.services_json?.componentDueKm?.[compKey]) || 0;
+          const eOdo = Number(e.odometer_km) || 0;
+          // Prefere o mais recente que tenha odômetro ou vencimento explícito
+          if (eOdo > 0 || eExplicit > 0) {
+            matchedEntry = e;
+            explicitDue = eExplicit;
+            break;
+          }
+          if (!matchedEntry) matchedEntry = e;
+        }
+
+        if (!matchedEntry) {
+          byComp[compKey] = {
+            key: compKey,
+            label: TRACKED_COMPONENT_LABELS[compKey],
+            intervalKm,
+            entryId: null,
+            lastOdo: 0,
+            lastDateMs: 0,
+            nextDueKm: 0,
+            remainingKm: null,
+            pctUsed: 0,
+            status: 'NONE'
+          };
+          continue;
+        }
+
+        const lastOdo = Number(matchedEntry.odometer_km) || 0;
+        const nextDueKm = explicitDue > 0
+          ? explicitDue
+          : (lastOdo > 0 && intervalKm > 0 ? lastOdo + intervalKm : 0);
+
+        let remainingKm = null;
+        let pctUsed = 0;
+        let status = 'NONE';
+
+        if (nextDueKm > 0 && maxOdo > 0) {
+          remainingKm = nextDueKm - maxOdo;
+          const span = (lastOdo > 0 && nextDueKm > lastOdo) ? (nextDueKm - lastOdo) : (intervalKm || 10000);
+          const used = lastOdo > 0 ? Math.max(0, maxOdo - lastOdo) : Math.max(0, span - remainingKm);
+          pctUsed = Math.min(100, Math.max(0, Math.round((used / span) * 100)));
+          status = remainingKm <= 0 ? 'OVERDUE' : (remainingKm <= 1500 ? 'SOON' : 'OK');
+        } else if (nextDueKm > 0) {
+          status = 'OK';
+        }
+
+        latestEntryByComp[compKey] = Number(matchedEntry.id);
+        byComp[compKey] = {
+          key: compKey,
+          label: TRACKED_COMPONENT_LABELS[compKey],
+          intervalKm,
+          entryId: Number(matchedEntry.id),
+          lastOdo,
+          lastDateMs: Number(matchedEntry.timestamp_ms) || 0,
+          nextDueKm,
+          remainingKm,
+          pctUsed,
+          status
+        };
+      }
+
+      // Itens ativos ordenados por urgência
+      const activeList = Object.values(byComp)
+        .filter(c => c.nextDueKm > 0)
+        .sort((a, b) => {
+          const ra = a.remainingKm ?? a.nextDueKm;
+          const rb = b.remainingKm ?? b.nextDueKm;
+          return ra - rb;
+        });
+
+      const fullList = Object.values(byComp)
+        .filter(c => c.intervalKm > 0 || c.nextDueKm > 0)
+        .sort((a, b) => {
+          const rank = s => s === 'OVERDUE' ? 0 : s === 'SOON' ? 1 : s === 'OK' ? 2 : 3;
+          if (rank(a.status) !== rank(b.status)) return rank(a.status) - rank(b.status);
+          const ra = a.remainingKm ?? 9999999;
+          const rb = b.remainingKm ?? 9999999;
+          return ra - rb;
+        });
+
+      return { byComp, latestEntryByComp, activeList, fullList, maxOdo };
+    }
+
+    function summarizeGroupNames(labels) {
+      if (labels.length <= 2) return labels.join(' + ');
+      const filterCount = labels.filter(l => l.startsWith('Filtro')).length;
+      const hasOil = labels.some(l => l.includes('Óleo do Motor'));
+      if (hasOil && filterCount >= 2 && labels.length === filterCount + 1) {
+        return `Óleo + ${filterCount} Filtros`;
+      }
+      return `${labels[0]} + ${labels.length - 1} itens`;
+    }
+
+    function buildEntryActiveDueBadges(entry, plan) {
+      const entryId = Number(entry.id);
+      const activeForEntry = Object.values(plan.byComp)
+        .filter(c => c.entryId === entryId && c.nextDueKm > 0);
+
+      if (activeForEntry.length > 0) {
+        // Agrupa componentes que vencem na mesma quilometragem
+        const groups = new Map();
+        for (const c of activeForEntry) {
+          if (!groups.has(c.nextDueKm)) groups.set(c.nextDueKm, []);
+          groups.get(c.nextDueKm).push(c);
+        }
+        return Array.from(groups.entries())
+          .sort((a, b) => a[0] - b[0])
+          .map(([dueKm, items]) => {
+            const diff = plan.maxOdo > 0 ? dueKm - plan.maxOdo : null;
+            let cls = 'due-ok';
+            let prefix = `Próx ${fmtKm(dueKm)}`;
+            if (diff !== null && diff <= 0) {
+              cls = 'due-overdue';
+              prefix = `VENCIDO (${fmtKm(dueKm)})`;
+            } else if (diff !== null && diff <= 1500) {
+              cls = 'due-soon';
+              prefix = `Faltam ${diff.toLocaleString('pt-BR')} km (${fmtKm(dueKm)})`;
+            }
+            const grpLabel = summarizeGroupNames(items.map(i => i.label));
+            return `<span class="due-badge ${cls}">${escapeHtml(prefix)} · ${escapeHtml(grpLabel)}</span>`;
+          }).join('');
+      }
+
+      // Fallback para next_due_km manual em serviços sem chips rastreados
+      if (entry.next_due_km && Number(entry.next_due_km) > 0 && extractEntryTrackedComponents(entry).length === 0) {
+        const dueKm = Number(entry.next_due_km);
+        const diff = plan.maxOdo > 0 ? dueKm - plan.maxOdo : null;
+        let cls = 'due-ok';
+        let txt = `Próx: ${fmtKm(dueKm)}`;
+        if (diff !== null && diff <= 0) { cls = 'due-overdue'; txt = `VENCIDO (${fmtKm(dueKm)})`; }
+        else if (diff !== null && diff <= 1500) { cls = 'due-soon'; txt = `Próx em ${diff} km`; }
+        return `<span class="due-badge ${cls}">${escapeHtml(txt)}</span>`;
+      }
+
+      return '';
+    }
+
+    /* ===== RENDERIZAÇÃO PRINCIPAL ===== */
     function describeEntryTitle(e) {
       if (e.category === 'FUEL') {
         const f = e.fuel_json || {};
@@ -1404,19 +1955,15 @@
       const s = e.services_json || {};
       const items = [
         ...(s.mechanical || []).map(k => MECH_MAP[k] || k),
+        ...(s.electrical || []).map(k => ELEC_MAP[k] || k),
         ...(s.detailing || []).map(k => DETAIL_MAP[k] || k),
         ...(s.custom || [])
       ];
       return items.length ? items.join(' + ') : (CAT_LABELS[e.category] || e.category);
     }
 
-    function getMaxOdometer() {
-      return allEntries.reduce((m, e) => Math.max(m, Number(e.odometer_km) || 0), 0);
-    }
-
-    function renderKpis(filtered) {
-      const maxOdo = getMaxOdometer();
-      document.getElementById('kpiOdo').textContent = maxOdo > 0 ? fmtKm(maxOdo) : '—';
+    function renderKpis(filtered, plan) {
+      document.getElementById('kpiOdo').textContent = plan.maxOdo > 0 ? fmtKm(plan.maxOdo) : '—';
       document.getElementById('kpiOdoSub').textContent = allEntries.length
         ? `Último registro em ${fmtDate(allEntries[0].timestamp_ms)}`
         : 'Sem registros';
@@ -1434,80 +1981,144 @@
       document.getElementById('kpiFilteredCost').textContent = fmtMoney(filtSum);
       document.getElementById('kpiFilteredSub').textContent = `${filtered.length} registro${filtered.length === 1 ? '' : 's'} visível(is)`;
 
-      // Próxima revisão mais próxima (por serviço único mais recente)
-      const dueByLabel = new Map();
-      for (const e of allEntries) {
-        if (e.next_due_km && Number(e.next_due_km) > 0) {
-          const lbl = describeEntryTitle(e);
-          if (!dueByLabel.has(lbl)) dueByLabel.set(lbl, { due: Number(e.next_due_km), label: lbl });
-        }
-      }
-      const dueList = Array.from(dueByLabel.values()).sort((a, b) => a.due - b.due);
       const nextEl = document.getElementById('kpiNextDue');
       const nextSub = document.getElementById('kpiNextDueSub');
+      const dot = document.getElementById('preventiveDot');
 
-      if (!dueList.length) {
+      if (!plan.activeList.length) {
         nextEl.textContent = '—';
         nextEl.className = 'kpi-value tabular';
-        nextSub.textContent = 'Nenhum vencimento ativo';
+        nextSub.textContent = 'Cadastre odômetro nos serviços';
+        dot.style.background = 'var(--text-muted)';
+        return;
+      }
+
+      const earliest = plan.activeList[0];
+      const sameKmItems = plan.activeList.filter(c => c.nextDueKm === earliest.nextDueKm);
+      const grpName = summarizeGroupNames(sameKmItems.map(c => c.label));
+      const diff = earliest.remainingKm;
+
+      if (earliest.status === 'OVERDUE') {
+        nextEl.textContent = 'VENCIDO';
+        nextEl.className = 'kpi-value tabular alert';
+        nextSub.textContent = `${grpName} (${fmtKm(earliest.nextDueKm)})`;
+        dot.style.background = 'var(--c8-crimson)';
+      } else if (earliest.status === 'SOON') {
+        nextEl.textContent = `-${diff.toLocaleString('pt-BR')} km`;
+        nextEl.className = 'kpi-value tabular accent';
+        nextSub.textContent = `${grpName} (${fmtKm(earliest.nextDueKm)})`;
+        dot.style.background = 'var(--pulsar-yellow)';
       } else {
-        const next = dueList[0];
-        const diff = maxOdo > 0 ? next.due - maxOdo : null;
-        if (diff !== null && diff <= 0) {
-          nextEl.textContent = `VENCIDO`;
-          nextEl.className = 'kpi-value tabular alert';
-          nextSub.textContent = `${next.label} (${fmtKm(next.due)})`;
-        } else if (diff !== null && diff <= 1000) {
-          nextEl.textContent = `-${diff.toLocaleString('pt-BR')} km`;
-          nextEl.className = 'kpi-value tabular accent';
-          nextSub.textContent = `${next.label} (${fmtKm(next.due)})`;
-        } else {
-          nextEl.textContent = fmtKm(next.due);
-          nextEl.className = 'kpi-value tabular';
-          nextSub.textContent = diff !== null ? `Faltam ${diff.toLocaleString('pt-BR')} km · ${next.label}` : next.label;
-        }
+        nextEl.textContent = fmtKm(earliest.nextDueKm);
+        nextEl.className = 'kpi-value tabular';
+        nextSub.textContent = diff !== null
+          ? `Faltam ${diff.toLocaleString('pt-BR')} km · ${grpName}`
+          : grpName;
+        dot.style.background = 'var(--cat-tyres)';
       }
     }
 
+    function renderPreventiveView(plan) {
+      const container = document.getElementById('ledgerList');
+      const overdueCount = plan.activeList.filter(c => c.status === 'OVERDUE').length;
+      const soonCount = plan.activeList.filter(c => c.status === 'SOON').length;
+
+      const headerHtml = `
+        <div class="preventive-header">
+          <div>
+            <div class="preventive-title">Plano Preventivo // Projeção por Componente</div>
+            <div class="preventive-sub">
+              Baseado no odômetro atual de <strong>${fmtKm(plan.maxOdo)}</strong> ·
+              ${plan.activeList.length} monitorados (${overdueCount} vencido(s), ${soonCount} próximo(s))
+            </div>
+          </div>
+          <button class="btn-ghost" onclick="openIntervalsModal()">Ajustar Intervalos</button>
+        </div>`;
+
+      const rowsHtml = plan.fullList.map(c => {
+        const cls = c.status === 'OVERDUE' ? 'overdue'
+          : c.status === 'SOON' ? 'soon'
+          : c.status === 'OK' ? 'ok' : 'none';
+
+        let remText = 'Sem histórico com km';
+        if (c.status === 'OVERDUE') remText = `Vencido há ${Math.abs(c.remainingKm).toLocaleString('pt-BR')} km`;
+        else if (c.status === 'SOON' || c.status === 'OK') {
+          remText = c.remainingKm !== null ? `Faltam ${c.remainingKm.toLocaleString('pt-BR')} km` : 'Projetado';
+        }
+
+        const lastInfo = c.lastOdo > 0
+          ? `Última: ${fmtDate(c.lastDateMs)} · ${fmtKm(c.lastOdo)}`
+          : (c.lastDateMs > 0 ? `Última: ${fmtDate(c.lastDateMs)} (sem km)` : 'Nenhuma troca registrada');
+
+        const nextInfo = c.nextDueKm > 0
+          ? `Próx: ${fmtKm(c.nextDueKm)}`
+          : `Intervalo: ${fmtKm(c.intervalKm)}`;
+
+        const catForQuickAdd = c.key === 'BATERIA' ? 'ELECTRICAL' : 'MECHANICAL';
+
+        return `
+          <div class="comp-row">
+            <div>
+              <div class="comp-name">${escapeHtml(c.label)}</div>
+              <div class="comp-meta">${escapeHtml(lastInfo)}</div>
+            </div>
+            <div class="gauge-wrap">
+              <div class="gauge-track">
+                <div class="gauge-fill ${cls}" style="width:${c.nextDueKm > 0 ? c.pctUsed : 0}%"></div>
+              </div>
+              <div class="gauge-labels">
+                <span>${c.lastOdo > 0 ? fmtKm(c.lastOdo) : '—'}</span>
+                <span>Ciclo ${fmtKm(c.intervalKm)}</span>
+                <span>${c.nextDueKm > 0 ? fmtKm(c.nextDueKm) : '—'}</span>
+              </div>
+            </div>
+            <div class="comp-status-col">
+              <div class="comp-remaining ${cls}">${escapeHtml(remText)}</div>
+              <div class="comp-next-km">${escapeHtml(nextInfo)}</div>
+            </div>
+            <div>
+              <button class="mini-btn" onclick="openQuickComponentEntry('${catForQuickAdd}','${c.key}')">+ Troca</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      container.innerHTML = headerHtml + rowsHtml;
+    }
+
     function renderAll() {
-      const q = searchTerm.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const plan = computePreventivePlan();
+      const q = normStr(searchTerm.trim());
+
       const filtered = allEntries.filter(e => {
-        if (activeFilter !== 'ALL' && e.category !== activeFilter) return false;
+        if (activeFilter !== 'ALL' && activeFilter !== 'PREVENTIVE' && e.category !== activeFilter) return false;
         if (!q) return true;
-        const hay = `${describeEntryTitle(e)} ${e.location_label || ''} ${e.notes || ''} ${e.odometer_km || ''}`
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '');
+        const hay = normStr(`${describeEntryTitle(e)} ${e.location_label || ''} ${e.notes || ''} ${e.odometer_km || ''}`);
         return hay.includes(q);
       });
 
-      renderKpis(filtered);
+      renderKpis(filtered, plan);
+      document.getElementById('searchWrap').style.display = activeFilter === 'PREVENTIVE' ? 'none' : 'block';
+
+      if (activeFilter === 'PREVENTIVE') {
+        renderPreventiveView(plan);
+        return;
+      }
 
       const container = document.getElementById('ledgerList');
       if (!filtered.length) {
         container.innerHTML = `
           <div class="empty-state">
             <h3>Nenhum registro encontrado</h3>
-            <p>Clique em <strong>Novo Registro</strong> para lançar o primeiro item ou ajuste os filtros acima.</p>
+            <p>Clique em <strong>Novo Registro</strong> para lançar um item ou ajuste os filtros acima.</p>
           </div>`;
         return;
       }
 
-      const maxOdo = getMaxOdometer();
       container.innerHTML = filtered.map(e => {
         const title = describeEntryTitle(e);
         const catClass = `cat-${e.category}`;
         const catLabel = CAT_LABELS[e.category] || e.category;
-
-        let dueHtml = '';
-        if (e.next_due_km && Number(e.next_due_km) > 0) {
-          const diff = maxOdo > 0 ? Number(e.next_due_km) - maxOdo : null;
-          let cls = 'due-ok';
-          let txt = `Próx: ${fmtKm(e.next_due_km)}`;
-          if (diff !== null && diff <= 0) { cls = 'due-overdue'; txt = `VENCIDO (${fmtKm(e.next_due_km)})`; }
-          else if (diff !== null && diff <= 1000) { cls = 'due-soon'; txt = `Próx em ${diff} km`; }
-          dueHtml = `<span class="due-badge ${cls}">${escapeHtml(txt)}</span>`;
-        }
+        const dueBadgesHtml = buildEntryActiveDueBadges(e, plan);
 
         const diyHtml = e.is_diy_home ? `<span class="diy-badge">DIY</span>` : '';
         const fullTankHtml = (e.category === 'FUEL' && e.fuel_json?.fullTank) ? `<span class="diy-badge">Tanque Cheio</span>` : '';
@@ -1527,8 +2138,9 @@
             <div class="entry-main">
               <div class="entry-title-line">
                 <span class="entry-title">${escapeHtml(title)}</span>
-                ${diyHtml}${fullTankHtml}${coldTyreHtml}${dueHtml}
+                ${diyHtml}${fullTankHtml}${coldTyreHtml}
               </div>
+              ${dueBadgesHtml ? `<div class="due-badges-row">${dueBadgesHtml}</div>` : ''}
               ${e.location_label ? `<div class="entry-sub"><span>${escapeHtml(e.location_label)}</span></div>` : ''}
               ${e.notes ? `<div class="entry-notes">${escapeHtml(e.notes)}</div>` : ''}
             </div>
@@ -1544,18 +2156,90 @@
       }).join('');
     }
 
-    /* ===== FORMULÁRIO ===== */
+    /* ===== FORMULÁRIO & PROJEÇÃO AO VIVO ===== */
     function renderServiceChips() {
       document.getElementById('mechChips').innerHTML = MECHANICAL_SERVICES.map(([k, lbl]) =>
-        `<span class="chip ${selectedMech.has(k) ? 'selected' : ''}" data-key="${k}" onclick="toggleChip('mech','${k}')">${escapeHtml(lbl)}</span>`
+        `<span class="chip ${selectedMech.has(k) ? 'selected' : ''}" onclick="toggleChip('mech','${k}')">${escapeHtml(lbl)}</span>`
+      ).join('');
+      document.getElementById('elecChips').innerHTML = ELECTRICAL_SERVICES.map(([k, lbl]) =>
+        `<span class="chip elec ${selectedElec.has(k) ? 'selected' : ''}" onclick="toggleChip('elec','${k}')">${escapeHtml(lbl)}</span>`
       ).join('');
       document.getElementById('detailChips').innerHTML = DETAILING_SERVICES.map(([k, lbl]) =>
-        `<span class="chip ${selectedDetail.has(k) ? 'selected' : ''}" data-key="${k}" onclick="toggleChip('detail','${k}')">${escapeHtml(lbl)}</span>`
+        `<span class="chip ${selectedDetail.has(k) ? 'selected' : ''}" onclick="toggleChip('detail','${k}')">${escapeHtml(lbl)}</span>`
       ).join('');
+      syncComponentProjectionInputs();
     }
 
+    function getActiveSelectedTrackedKeys() {
+      const keys = [];
+      const src = selectedCategory === 'MECHANICAL' ? selectedMech
+        : selectedCategory === 'ELECTRICAL' ? selectedElec : new Set();
+      src.forEach(k => {
+        if (TRACKED_COMPONENT_LABELS[k] && (Number(componentIntervals[k]) > 0 || formComponentDue[k])) {
+          keys.push(k);
+        }
+      });
+      return keys;
+    }
+
+    function syncComponentProjectionInputs() {
+      const box = document.getElementById('blockComponentProjections');
+      const grid = document.getElementById('componentDueGrid');
+      const keys = getActiveSelectedTrackedKeys();
+
+      if (!keys.length || (selectedCategory !== 'MECHANICAL' && selectedCategory !== 'ELECTRICAL')) {
+        box.style.display = 'none';
+        grid.innerHTML = '';
+        return;
+      }
+
+      const odo = parseInt(document.getElementById('fOdo').value, 10) || 0;
+
+      // Remove chaves não selecionadas
+      for (const existing of Object.keys(formComponentDue)) {
+        if (!keys.includes(existing)) delete formComponentDue[existing];
+      }
+
+      // Garante e recalcula valores automáticos
+      for (const k of keys) {
+        const interval = Number(componentIntervals[k]) || 0;
+        if (!formComponentDue[k]) {
+          formComponentDue[k] = {
+            dueKm: (odo > 0 && interval > 0) ? odo + interval : '',
+            manual: false
+          };
+        } else if (!formComponentDue[k].manual && interval > 0) {
+          formComponentDue[k].dueKm = odo > 0 ? odo + interval : '';
+        }
+      }
+
+      box.style.display = 'flex';
+      grid.innerHTML = keys.map(k => {
+        const interval = Number(componentIntervals[k]) || 0;
+        const val = formComponentDue[k]?.dueKm ?? '';
+        const lbl = TRACKED_COMPONENT_LABELS[k] || k;
+        return `
+          <div class="proj-item">
+            <div class="proj-item-label">
+              <span>${escapeHtml(lbl)}</span>
+              <small>+${interval.toLocaleString('pt-BR')} km padrão</small>
+            </div>
+            <input type="number" inputmode="numeric" value="${val}" placeholder="Próx km"
+              oninput="onComponentDueEdited('${k}', this.value)" />
+          </div>`;
+      }).join('');
+    }
+
+    window.onComponentDueEdited = function(key, val) {
+      const num = parseInt(val, 10);
+      formComponentDue[key] = {
+        dueKm: num > 0 ? num : '',
+        manual: true
+      };
+    };
+
     window.toggleChip = function(type, key) {
-      const set = type === 'mech' ? selectedMech : selectedDetail;
+      const set = type === 'mech' ? selectedMech : type === 'elec' ? selectedElec : selectedDetail;
       if (set.has(key)) set.delete(key); else set.add(key);
       renderServiceChips();
     };
@@ -1567,8 +2251,10 @@
       });
       document.getElementById('blockFuel').style.display = cat === 'FUEL' ? 'flex' : 'none';
       document.getElementById('blockMechanical').style.display = cat === 'MECHANICAL' ? 'flex' : 'none';
+      document.getElementById('blockElectrical').style.display = cat === 'ELECTRICAL' ? 'flex' : 'none';
       document.getElementById('blockDetailing').style.display = cat === 'DETAILING' ? 'flex' : 'none';
       document.getElementById('blockTyres').style.display = cat === 'TYRES' ? 'flex' : 'none';
+      syncComponentProjectionInputs();
     }
 
     function updateReceiptPreviewUI(url, localName) {
@@ -1588,7 +2274,7 @@
       }
     }
 
-    function openNewEntry() {
+    function openNewEntry(presetCategory = 'MECHANICAL', presetKey = null) {
       if (!sb && !initSupabase()) return;
       document.getElementById('entryModalTitle').textContent = 'Novo Registro';
       document.getElementById('fId').value = '';
@@ -1605,6 +2291,8 @@
       document.getElementById('fCustomMech').value = '';
       document.getElementById('fNextDueKm').value = '';
       document.getElementById('fDiyHomeMech').checked = false;
+      document.getElementById('fCustomElec').value = '';
+      document.getElementById('fDiyHomeElec').checked = false;
       document.getElementById('fCustomDetail').value = '';
       document.getElementById('fDiyHomeDetail').checked = true;
       document.getElementById('fPsiFL').value = '32';
@@ -1614,15 +2302,27 @@
       document.getElementById('fTyresCold').checked = true;
 
       selectedMech.clear();
+      selectedElec.clear();
       selectedDetail.clear();
+      formComponentDue = {};
+
+      if (presetKey) {
+        if (presetCategory === 'ELECTRICAL') selectedElec.add(presetKey);
+        else selectedMech.add(presetKey);
+      }
+
       currentReceiptUrl = null;
       pendingReceiptFile = null;
       document.getElementById('fReceiptFile').value = '';
       updateReceiptPreviewUI(null);
-      setFormCategory('MECHANICAL');
+      setFormCategory(presetCategory);
       renderServiceChips();
       openModal('entryModal');
     }
+
+    window.openQuickComponentEntry = function(cat, compKey) {
+      openNewEntry(cat, compKey);
+    };
 
     window.openEditEntry = function(id) {
       const e = allEntries.find(x => Number(x.id) === Number(id));
@@ -1643,13 +2343,24 @@
 
       const s = e.services_json || {};
       selectedMech = new Set(s.mechanical || []);
+      selectedElec = new Set(s.electrical || []);
       selectedDetail = new Set(s.detailing || []);
       const customStr = (s.custom || []).join(', ');
       document.getElementById('fCustomMech').value = e.category === 'MECHANICAL' ? customStr : '';
+      document.getElementById('fCustomElec').value = e.category === 'ELECTRICAL' ? customStr : '';
       document.getElementById('fCustomDetail').value = e.category === 'DETAILING' ? customStr : '';
       document.getElementById('fNextDueKm').value = e.next_due_km || '';
       document.getElementById('fDiyHomeMech').checked = !!e.is_diy_home;
+      document.getElementById('fDiyHomeElec').checked = !!e.is_diy_home;
       document.getElementById('fDiyHomeDetail').checked = !!e.is_diy_home;
+
+      formComponentDue = {};
+      if (s.componentDueKm && typeof s.componentDueKm === 'object') {
+        for (const [k, v] of Object.entries(s.componentDueKm)) {
+          const n = Number(v);
+          if (n > 0) formComponentDue[k] = { dueKm: n, manual: true };
+        }
+      }
 
       const p = s.tyresPsi || {};
       document.getElementById('fPsiFL').value = p.fl ?? 32;
@@ -1667,7 +2378,42 @@
       openModal('entryModal');
     };
 
-    /* Compressão de imagem no navegador (ideal para câmera do S20 FE no 4G) */
+    /* ===== MODAL DE INTERVALOS ===== */
+    window.openIntervalsModal = function() {
+      const grid = document.getElementById('intervalsGrid');
+      grid.innerHTML = Object.entries(TRACKED_COMPONENT_LABELS).map(([k, lbl]) => {
+        const val = Number(componentIntervals[k]) || 0;
+        return `
+          <div class="proj-item">
+            <div class="proj-item-label">
+              <span>${escapeHtml(lbl)}</span>
+              <small>Padrão: ${(DEFAULT_COMPONENT_INTERVALS[k] || 0).toLocaleString('pt-BR')} km</small>
+            </div>
+            <input type="number" inputmode="numeric" data-interval-key="${k}" value="${val}" />
+          </div>`;
+      }).join('');
+      openModal('intervalsModal');
+    };
+
+    document.getElementById('btnSaveIntervals').addEventListener('click', () => {
+      const updated = {};
+      document.querySelectorAll('#intervalsGrid input[data-interval-key]').forEach(inp => {
+        updated[inp.dataset.intervalKey] = Math.max(0, parseInt(inp.value, 10) || 0);
+      });
+      saveIntervals(updated);
+      closeModal('intervalsModal');
+      renderAll();
+      showToast('Intervalos preventivos atualizados.');
+    });
+
+    document.getElementById('btnResetIntervals').addEventListener('click', () => {
+      saveIntervals({ ...DEFAULT_COMPONENT_INTERVALS });
+      openIntervalsModal();
+      renderAll();
+      showToast('Intervalos padrão do Onix 1.0 SPE/4 restaurados.');
+    });
+
+    /* Compressão de imagem no navegador */
     function compressImageToJpeg(file, maxSide = 1600, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1685,8 +2431,7 @@
             const canvas = document.createElement('canvas');
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
             canvas.toBlob(blob => {
               if (!blob) return reject(new Error('Falha ao comprimir imagem'));
               resolve(blob);
@@ -1710,6 +2455,7 @@
         const dtVal = document.getElementById('fDate').value;
         const tsMs = dtVal ? new Date(dtVal).getTime() : now;
         const entryId = existingId ? Number(existingId) : tsMs;
+        const odo = parseInt(document.getElementById('fOdo').value, 10) || 0;
 
         let cost = parseFloat(document.getElementById('fCost').value) || 0;
         let fuelJson = null;
@@ -1717,6 +2463,17 @@
         let isDiyHome = false;
         let tyresCold = true;
         let nextDueKm = null;
+
+        // Monta o mapa de projeções individuais válido
+        const componentDueKm = {};
+        if (selectedCategory === 'MECHANICAL' || selectedCategory === 'ELECTRICAL') {
+          for (const [k, obj] of Object.entries(formComponentDue)) {
+            const val = parseInt(obj.dueKm, 10);
+            if (val > 0) componentDueKm[k] = val;
+          }
+        }
+        const dueValues = Object.values(componentDueKm);
+        const minComponentDue = dueValues.length ? Math.min(...dueValues) : null;
 
         if (selectedCategory === 'FUEL') {
           const liters = parseFloat(document.getElementById('fLiters').value) || 0;
@@ -1734,17 +2491,32 @@
             .split(',').map(s => s.trim()).filter(Boolean);
           servicesJson = {
             mechanical: Array.from(selectedMech),
+            electrical: [],
             detailing: [],
-            custom
+            custom,
+            ...(dueValues.length ? { componentDueKm } : {})
           };
           isDiyHome = document.getElementById('fDiyHomeMech').checked;
-          const nd = parseInt(document.getElementById('fNextDueKm').value, 10);
-          if (nd > 0) nextDueKm = nd;
+          const manualNext = parseInt(document.getElementById('fNextDueKm').value, 10);
+          nextDueKm = minComponentDue || (manualNext > 0 ? manualNext : null);
+        } else if (selectedCategory === 'ELECTRICAL') {
+          const custom = document.getElementById('fCustomElec').value
+            .split(',').map(s => s.trim()).filter(Boolean);
+          servicesJson = {
+            mechanical: [],
+            electrical: Array.from(selectedElec),
+            detailing: [],
+            custom,
+            ...(dueValues.length ? { componentDueKm } : {})
+          };
+          isDiyHome = document.getElementById('fDiyHomeElec').checked;
+          nextDueKm = minComponentDue;
         } else if (selectedCategory === 'DETAILING') {
           const custom = document.getElementById('fCustomDetail').value
             .split(',').map(s => s.trim()).filter(Boolean);
           servicesJson = {
             mechanical: [],
+            electrical: [],
             detailing: Array.from(selectedDetail),
             custom
           };
@@ -1753,6 +2525,7 @@
           tyresCold = document.getElementById('fTyresCold').checked;
           servicesJson = {
             mechanical: [],
+            electrical: [],
             detailing: [],
             custom: [],
             tyresPsi: {
@@ -1783,7 +2556,7 @@
           updated_at_ms: now,
           deleted: false,
           category: selectedCategory,
-          odometer_km: parseInt(document.getElementById('fOdo').value, 10) || 0,
+          odometer_km: odo,
           total_cost: Number(cost.toFixed(2)),
           location_label: document.getElementById('fLocation').value.trim(),
           notes: document.getElementById('fNotes').value.trim(),
@@ -1881,9 +2654,7 @@
           return;
         }
         const sep = (lines[0].split(';').length > lines[0].split(',').length) ? ';' : ',';
-        const headers = parseCsvLine(lines[0], sep).map(h =>
-          h.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        );
+        const headers = parseCsvLine(lines[0], sep).map(h => normStr(h));
         const idxOf = (...keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
 
         const iDate = idxOf('data', 'date', 'timestamp');
@@ -1899,9 +2670,10 @@
         parsedCsvRows = lines.slice(1).map((line, idx) => {
           const cols = parseCsvLine(line, sep);
           const ts = parsePtDateToMs(iDate >= 0 ? cols[iDate] : '') + idx;
-          const rawCat = (iCat >= 0 ? cols[iCat] : '').toLowerCase();
+          const rawCat = normStr(iCat >= 0 ? cols[iCat] : '');
           let cat = 'MECHANICAL';
           if (rawCat.includes('fuel') || rawCat.includes('abast') || rawCat.includes('combust')) cat = 'FUEL';
+          else if (rawCat.includes('elec') || rawCat.includes('eletr')) cat = 'ELECTRICAL';
           else if (rawCat.includes('detail') || rawCat.includes('estet') || rawCat.includes('lavag')) cat = 'DETAILING';
           else if (rawCat.includes('tyre') || rawCat.includes('pneu') || rawCat.includes('tpms')) cat = 'TYRES';
 
@@ -1924,7 +2696,7 @@
             is_diy_home: false,
             tyres_cold: true,
             fuel_json: cat === 'FUEL' ? { fuelType: 'ETANOL', liters: 0, pricePerLiter: 0, totalValue: cost, fullTank: true } : null,
-            services_json: cat !== 'FUEL' ? { mechanical: [], detailing: [], custom: customList } : null,
+            services_json: cat !== 'FUEL' ? { mechanical: [], electrical: [], detailing: [], custom: customList } : null,
             receipt_url: null
           };
         });
@@ -1964,7 +2736,7 @@
     }
 
     /* ===== EVENT LISTENERS ===== */
-    document.getElementById('btnNewEntry').addEventListener('click', openNewEntry);
+    document.getElementById('btnNewEntry').addEventListener('click', () => openNewEntry('MECHANICAL'));
     document.getElementById('btnSaveEntry').addEventListener('click', saveEntry);
     document.getElementById('btnRefresh').addEventListener('click', fetchEntries);
     document.getElementById('btnExportCsv').addEventListener('click', exportBackupCsv);
@@ -1975,6 +2747,14 @@
       document.getElementById('csvPreviewBox').textContent = '';
       document.getElementById('btnConfirmImport').disabled = true;
       openModal('csvModal');
+    });
+
+    document.getElementById('kpiNextDueCell').addEventListener('click', () => {
+      document.querySelectorAll('#filterTabs .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === 'PREVENTIVE');
+      });
+      activeFilter = 'PREVENTIVE';
+      renderAll();
     });
 
     document.getElementById('btnSaveConfig').addEventListener('click', async () => {
@@ -2007,6 +2787,11 @@
     document.getElementById('searchInput').addEventListener('input', e => {
       searchTerm = e.target.value;
       renderAll();
+    });
+
+    // Atualiza projeções automaticamente ao digitar o odômetro
+    document.getElementById('fOdo').addEventListener('input', () => {
+      syncComponentProjectionInputs();
     });
 
     // Cálculo automático de abastecimento (Litros × Preço/L = Total)
